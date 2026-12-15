@@ -1,0 +1,166 @@
+.page {
+  min-height: 100vh;
+  padding: 0 44rpx 60rpx;
+}
+
+/* ---------------- 品牌区 ---------------- */
+.brand {
+  padding: 60rpx 0 48rpx;
+}
+
+.brand__kicker {
+  display: block;
+  font-size: 19rpx;
+  letter-spacing: 4rpx;
+  color: #b08954;
+}
+
+.brand__title {
+  margin-top: 16rpx;
+  font-size: 66rpx;
+  line-height: 1.2;
+  letter-spacing: 6rpx;
+  color: #3b2a1d;
+}
+
+.brand__sub {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #8b8177;
+}
+
+/* ---------------- 表单 ---------------- */
+.form {
+  padding: 0 28rpx;
+  background: #ffffff;
+  border-radius: 22rpx;
+  box-shadow: 0 10rpx 30rpx -22rpx rgba(60, 46, 36, 0.5);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  height: 108rpx;
+}
+
+.field__label {
+  flex: none;
+  width: 108rpx;
+  font-size: 25rpx;
+  color: #8b8177;
+}
+
+.field__input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #241f1b;
+}
+
+.field__ph {
+  color: #b3a79b;
+}
+
+.field__eye {
+  flex: none;
+  padding-left: 16rpx;
+  font-size: 23rpx;
+  color: #9a7a55;
+}
+
+/* ---------------- 提示 ---------------- */
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 20rpx 24rpx;
+  background: #fbeedd;
+  border-radius: 14rpx;
+}
+
+.notice__text {
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: #96602a;
+}
+
+.notice__link {
+  margin-left: 6rpx;
+  font-size: 22rpx;
+  color: #8a4a1f;
+  text-decoration: underline;
+}
+
+.err {
+  display: block;
+  margin-top: 22rpx;
+  font-size: 23rpx;
+  line-height: 1.6;
+  color: #9a4a3c;
+}
+
+.submit {
+  margin-top: 44rpx;
+}
+
+/* ---------------- 演示账号 ---------------- */
+.demo {
+  margin-top: 52rpx;
+}
+
+.demo__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.demo__label {
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  color: #a3968a;
+}
+
+.demo__row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18rpx;
+}
+
+.demo__item {
+  width: 48.5%;
+  padding: 20rpx 22rpx;
+  background: #ffffff;
+  border: 1rpx dashed #ddd0bd;
+  border-radius: 16rpx;
+}
+
+.demo__user {
+  display: block;
+  font-size: 28rpx;
+  color: #6b4f3a;
+}
+
+.demo__pwd {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: #a3968a;
+}
+
+.demo__tip {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  line-height: 1.7;
+  color: #b3a79b;
+}
+
+.skip {
+  display: block;
+  margin-top: 52rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8b8177;
+}

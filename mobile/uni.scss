@@ -1,0 +1,37 @@
+/**
+ * uni-app 全局样式变量（HBuilderX Vue3 项目约定文件）
+ * 页面里的 rpx / 主题色变量可在此统一维护
+ */
+
+/* 主题色：与 PC 管理端同一套暖褐色系 */
+$uni-color-primary: #6b4f3a;
+$uni-color-success: #4e7a52;
+$uni-color-warning: #c08a3e;
+$uni-color-error: #b04a3e;
+
+$uni-text-color: #2f2a26;
+$uni-text-color-grey: #8a827b;
+$uni-text-color-placeholder: #b5ada6;
+$uni-text-color-disable: #c0bbb5;
+
+$uni-bg-color: #ffffff;
+$uni-bg-color-grey: #f7f3ec;
+$uni-bg-color-hover: #f2ece2;
+$uni-bg-color-mask: rgba(0, 0, 0, 0.4);
+
+$uni-border-color: #e8e0d5;
+
+$uni-font-size-sm: 24rpx;
+$uni-font-size-base: 28rpx;
+$uni-font-size-lg: 32rpx;
+
+$uni-spacing-row-sm: 10rpx;
+$uni-spacing-row-base: 20rpx;
+$uni-spacing-row-lg: 30rpx;
+$uni-spacing-col-sm: 8rpx;
+$uni-spacing-col-base: 16rpx;
+$uni-spacing-col-lg: 24rpx;
+
+$uni-border-radius-sm: 8rpx;
+$uni-border-radius-base: 16rpx;
+$uni-border-radius-lg: 24rpx;

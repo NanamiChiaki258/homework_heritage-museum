@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">server/src/services/item.service.js</span><span class="r">第 19–56 行</span></div><div class="code"><div class="row"><div class="no">19</div><div class="tx">  i.inheritor, i.year, i.status, i.view_count, i.favorite_count,</div></div>
+<div class="row"><div class="no">20</div><div class="tx">  i.created_at, i.updated_at, c.name AS category_name</div></div>
+<div class="row"><div class="no">21</div><div class="tx">`;</div></div>
+<div class="row"><div class="no">22</div><div class="tx"> </div></div>
+<div class="row"><div class="no">23</div><div class="tx">/**</div></div>
+<div class="row"><div class="no">24</div><div class="tx"> * 列表（管理端可看全部状态；PC 门户与移动端只传 status=<span class="n">1</span>）</div></div>
+<div class="row"><div class="no">25</div><div class="tx"> * sort：latest 按更新时间（默认），hot 按浏览量降序</div></div>
+<div class="row"><div class="no">26</div><div class="tx"> */</div></div>
+<div class="row"><div class="no">27</div><div class="tx"><span class="k">function</span> list(query) {</div></div>
+<div class="row"><div class="no">28</div><div class="tx">  <span class="k">const</span> { page, pageSize, offset } = pageParams(query);</div></div>
+<div class="row"><div class="no">29</div><div class="tx">  <span class="k">const</span> keyword = optionalStr(query.keyword, <span class="s">&#x27;关键词&#x27;</span>, <span class="n">50</span>);</div></div>
+<div class="row"><div class="no">30</div><div class="tx">  <span class="k">const</span> categoryId = query.categoryId ? Number(query.categoryId) : <span class="k">null</span>;</div></div>
+<div class="row"><div class="no">31</div><div class="tx">  <span class="k">const</span> status = oneOf(query.status, STATUS, <span class="s">&#x27;status&#x27;</span>, <span class="k">null</span>);</div></div>
+<div class="row"><div class="no">32</div><div class="tx">  <span class="k">const</span> sort = oneOfStr(query.sort, Object.keys(SORTS), <span class="s">&#x27;sort&#x27;</span>, <span class="s">&#x27;latest&#x27;</span>);</div></div>
+<div class="row"><div class="no">33</div><div class="tx"> </div></div>
+<div class="row"><div class="no">34</div><div class="tx">  <span class="k">const</span> where = [<span class="s">&#x27;1 = 1&#x27;</span>];</div></div>
+<div class="row"><div class="no">35</div><div class="tx">  <span class="k">const</span> params = {};</div></div>
+<div class="row"><div class="no">36</div><div class="tx">  <span class="k">if</span> (keyword) {</div></div>
+<div class="row"><div class="no">37</div><div class="tx">    <span class="c">// 名称与简介都命中；与离线快照 local-store 的匹配口径保持一致</span></div></div>
+<div class="row"><div class="no">38</div><div class="tx">    where.push(<span class="s">&#x27;(i.title LIKE @kw OR i.summary LIKE @kw)&#x27;</span>);</div></div>
+<div class="row"><div class="no">39</div><div class="tx">    params.kw = <span class="s">`%${keyword}%`</span>;</div></div>
+<div class="row"><div class="no">40</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">41</div><div class="tx">  <span class="k">if</span> (categoryId) {</div></div>
+<div class="row"><div class="no">42</div><div class="tx">    where.push(<span class="s">&#x27;i.category_id = @cid&#x27;</span>);</div></div>
+<div class="row"><div class="no">43</div><div class="tx">    params.cid = categoryId;</div></div>
+<div class="row"><div class="no">44</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">45</div><div class="tx">  <span class="k">if</span> (status !== <span class="k">null</span>) {</div></div>
+<div class="row"><div class="no">46</div><div class="tx">    where.push(<span class="s">&#x27;i.status = @status&#x27;</span>);</div></div>
+<div class="row"><div class="no">47</div><div class="tx">    params.status = status;</div></div>
+<div class="row"><div class="no">48</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">49</div><div class="tx">  <span class="k">const</span> whereSql = where.join(<span class="s">&#x27; AND &#x27;</span>);</div></div>
+<div class="row"><div class="no">50</div><div class="tx"> </div></div>
+<div class="row"><div class="no">51</div><div class="tx">  <span class="k">const</span> total = db</div></div>
+<div class="row"><div class="no">52</div><div class="tx">    .prepare(<span class="s">`SELECT COUNT(1) AS n FROM items i WHERE ${whereSql}`</span>)</div></div>
+<div class="row"><div class="no">53</div><div class="tx">    .<span class="k">get</span>(params).n;</div></div>
+<div class="row"><div class="no">54</div><div class="tx"> </div></div>
+<div class="row"><div class="no">55</div><div class="tx">  <span class="k">const</span> rows = db</div></div>
+<div class="row"><div class="no">56</div><div class="tx">    .prepare(</div></div></div></body></html>

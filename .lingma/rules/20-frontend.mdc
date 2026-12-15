@@ -1,0 +1,71 @@
+---
+description: 管理端 / 门户 / uni-app 移动端 / 微信小程序的接口调用、状态与样式规范
+globs: 
+  - admin/src/**/*.{js,vue}
+  - mobile/**/*.{js,vue}
+  - portal/src/**/*.{js,vue}
+  - miniprogram/**/*.{js,json,wxml,wxss}
+alwaysApply: false
+---
+
+# 前端规范（两端共用接口）
+
+## 唯一数据源
+- 两端**只能**通过 `common/request.js`（移动端）与 `src/api/request.js`（PC 端）发起请求
+- 接口方法集中登记在 `admin/src/api/index.js`，页面里不得手写 `axios.get('/api/...')`
+- 移动端 `BASE_URL` 只允许改 `mobile/common/config.js` 一处
+  - 浏览器 H5：`http://localhost:3000`
+  - 真机 / 小程序：局域网 IP + 微信开发者工具勾选「不校验合法域名」
+
+## 响应约定
+- 后端恒返回 `{ code, message, data }`；`code === 0` 才取 `data`
+- 401/1002 → 清 token → 跳登录（PC 端由路由守卫兜底，移动端由拦截器提示）
+- 429/1007 → 提示 `message` 原文（含剩余秒数），**不得重试轰炸**
+- 分页参数统一 `page` / `pageSize`，`pageSize` 前端上限 20，后端夹紧 100
+
+## PC 端（Vue 3 + Element Plus）
+- 组合式 API `<script setup>`；状态用 Pinia，禁止跨页传 props 当全局状态
+- 表单提交前必须前端校验，但**后端校验是最终依据**，前端不替代
+- Element Plus 组件按需引入；表格列宽用 `min-width` 而非 `width`，避免窄屏挤压
+- 路由守卫：`meta.requiresAuth` 标记，未登录重定向 `#/login`
+
+## PC 门户（portal，公开陈列）
+- 端职责：只读内容 + 收藏；写操作（建档、发布、上传）一律留在管理端，门户不提供写入口
+- 请求封装与接口定义只从 `shared/http.js` / `shared/endpoints.js` 引用，禁止在 portal 内复制一份
+- 列表查询参数（keyword / categoryId / sort / page / pageSize）必须写进 URL，保证可刷新、可分享
+- 门户固定传 `status=1`，不得展示待审核（0）与已下架（2）内容
+- 断点：≥1600 侧栏常驻 4 列、1440–1599 常驻 3 列、≤1439 侧栏折叠为横排 4 列；1280 为最小支持宽度
+- 主图 `max-height` 不超过 62vh（≤1280 时 46vh），保证首屏能看到标题与信息卡
+- 新增页面必须同时更新 `portal/README.md` 的页面结构表与验收清单
+
+## 移动端（uni-app）
+- 页面必须在 `pages.json` 注册；`tabBar` 三项固定：首页 / 详情入口 / 我的
+- 列表分页用 `onReachBottom` 触底追加 + `onPullDownRefresh` 重置到第 1 页
+- 图片一律 `mode="aspectFill"`，封面走 WebP；视频用 `playsinline` 且 `muted` 起播，避免 H5 黑屏
+- 单位用 `rpx`；单页样式 `scoped`，全局变量放 `uni.scss`
+
+
+## 微信小程序（miniprogram，随身端）
+- 工程必须自包含：小程序的 `require` 只能解析 `miniprogramRoot` 以内的文件，禁止引用 `../shared/`
+  - 接口契约用 `node tools/sync-contract.mjs` 镜像到 `utils/contract.js`，提交前跑 `--check` 断言不漂移
+  - 离线快照用 `node tools/export-snapshot.mjs` 从真实接口导出，禁止手改 `data/snapshot.js`
+- 请求只走 `utils/request.js`（`wx.request` 包成 axios 同形实例），页面不得直接调 `wx.request`
+- 数据源二分：`remote`（在线接口）/ `local`（随包快照）。离线时界面**必须**标注「离线示例」，
+  且离线收藏只落本机 storage，恢复在线后以服务器为准
+- 页面只处理 `{ code, message, data }` 解包后的结果；`code === 1002` 由 `request` 层统一清态并提示
+- 收藏未登录：先跳 `pages/login/login`，把待办记在 `globalData.favAfterLogin`，登录回来在 `onShow` 续做
+- 分页用 `onReachBottom` 追加 + `onPullDownRefresh` 归零；`hasMore` 用 `list.length < total` 判断，不猜
+- WXML 不能调用函数、不支持可选链：所有派生文案（截断、万级紧凑、级别样式类）在 `utils/view.js` 算好
+- 自定义组件事件避免用原生名（`tap`/`input`），统一用 `open` / `action` 等语义名，否则页面拿到的是无参原生事件
+- 单位用 `rpx`；单包 ≤ 2MB，图片走随包 JPG 压缩 + 在线 WebP 双通道
+- 提交前跑 `node tools/check-mp.mjs`（四件套 / 语法 / 标签闭合 / 事件绑定 / 资源存在 / 体积）
+
+## 视觉基线
+- 主色暖褐（`#8a5a3b` 系），宣纸底 `#f7f3ea`，正文 `#3a3129`
+- 卡片圆角 12rpx、投影极轻；不使用高饱和大色块
+- 所有 AIGC 图片在页面上标注「AI 生成」来源（详情页素材说明区块承担）
+
+## 禁止项
+- 禁止在页面里写死项目数据（必须走接口）
+- 禁止 `v-html` 渲染未经后端过滤的富文本（当前富文本仅管理员录入，仍须限制来源）
+- 禁止提交 `unpackage/`、`dist/`

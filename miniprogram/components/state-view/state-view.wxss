@@ -1,0 +1,65 @@
+.sv {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96rpx 40rpx 72rpx;
+}
+
+.sv__spin {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 50%;
+  border: 4rpx solid #e6dccd;
+  border-top-color: #6b4f3a;
+  animation: sv-spin 0.9s linear infinite;
+}
+
+@keyframes sv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sv__mark {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: #f0e9df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sv__mark--err {
+  background: #f7e9e6;
+}
+
+.sv__glyph {
+  font-size: 38rpx;
+  color: #9a8571;
+}
+
+.sv__mark--err .sv__glyph {
+  color: #9a4a3c;
+}
+
+.sv__text {
+  margin-top: 26rpx;
+  font-size: 28rpx;
+  color: #4b433c;
+  text-align: center;
+}
+
+.sv__hint {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #8b8177;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.sv__btn {
+  margin-top: 32rpx;
+  padding: 0 44rpx;
+}

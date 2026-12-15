@@ -1,0 +1,73 @@
+<!-- 登录：账号密码换 JWT，与 PC 端同一套账号 -->
+<view class="page">
+  <view class="brand">
+    <text class="brand__kicker">HERITAGE · DIGITAL ARCHIVE</text>
+    <view class="brand__title serif">非遗·迹</view>
+    <text class="brand__sub">登录后收藏会跟着账号走，与 PC 管理端、门户通用</text>
+  </view>
+
+  <view class="form">
+    <view class="field">
+      <text class="field__label">账号</text>
+      <input
+        class="field__input"
+        value="{{username}}"
+        data-field="username"
+        placeholder="请输入账号"
+        placeholder-class="field__ph"
+        confirm-type="next"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="hairline"></view>
+
+    <view class="field">
+      <text class="field__label">密码</text>
+      <input
+        class="field__input"
+        value="{{password}}"
+        data-field="password"
+        password="{{!showPwd}}"
+        placeholder="请输入密码"
+        placeholder-class="field__ph"
+        confirm-type="done"
+        bindinput="onInput"
+        bindconfirm="onSubmit"
+      />
+      <text class="field__eye" bindtap="onTogglePwd">{{showPwd ? '隐藏' : '显示'}}</text>
+    </view>
+  </view>
+
+  <!-- 离线示例模式没有后端可校验账号，直接说清而不是让用户白输 -->
+  <view class="notice" wx:if="{{offline}}">
+    <text class="notice__text">当前离线示例模式：数据来自随包快照，登录不可用。</text>
+    <text class="notice__link" bindtap="onReprobe">重新检测后端 ›</text>
+  </view>
+
+  <text class="err" wx:if="{{err}}">{{err}}</text>
+
+  <button class="btn submit" bindtap="onSubmit" disabled="{{busy}}">
+    {{busy ? '登录中…' : '登录'}}
+  </button>
+
+  <view class="demo">
+    <view class="demo__head">
+      <text class="demo__label">演示账号</text>
+      <text class="{{modeCls}}">{{modeText}}</text>
+    </view>
+    <view class="demo__row">
+      <view class="demo__item" data-user="admin" bindtap="onFill">
+        <text class="demo__user serif">admin</text>
+        <text class="demo__pwd">123456 · 管理员</text>
+      </view>
+      <view class="demo__item" data-user="visitor" bindtap="onFill">
+        <text class="demo__user serif">visitor</text>
+        <text class="demo__pwd">123456 · 访客</text>
+      </view>
+    </view>
+    <text class="demo__tip">点一下即填入，仅本地种子数据，用于演示与自测</text>
+  </view>
+
+  <text class="skip" bindtap="onCancel">暂不登录，先浏览</text>
+</view>

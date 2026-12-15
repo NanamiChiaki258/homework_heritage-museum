@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">admin/src/api/request.js</span><span class="r">第 1–17 行</span></div><div class="code"><div class="row"><div class="no">1</div><div class="tx"><span class="k">import</span> axios <span class="k">from</span> <span class="s">&#x27;axios&#x27;</span>;</div></div>
+<div class="row"><div class="no">2</div><div class="tx"><span class="k">import</span> { ElMessage } <span class="k">from</span> <span class="s">&#x27;element-plus&#x27;</span>;</div></div>
+<div class="row"><div class="no">3</div><div class="tx"><span class="k">import</span> { createHttp } <span class="k">from</span> <span class="s">&#x27;@shared/http.js&#x27;</span>;</div></div>
+<div class="row"><div class="no">4</div><div class="tx"> </div></div>
+<div class="row"><div class="no">5</div><div class="tx">/**</div></div>
+<div class="row"><div class="no">6</div><div class="tx"> * 管理端请求实例：复用 shared/http.js 的拦截逻辑，只注入本端的 UI 行为。</div></div>
+<div class="row"><div class="no">7</div><div class="tx"> * - 错误提示走 Element Plus 的 ElMessage</div></div>
+<div class="row"><div class="no">8</div><div class="tx"> * - 令牌失效（<span class="n">1002</span>）回登录页</div></div>
+<div class="row"><div class="no">9</div><div class="tx"> */</div></div>
+<div class="row"><div class="no">10</div><div class="tx"><span class="k">const</span> request = createHttp(axios, {</div></div>
+<div class="row"><div class="no">11</div><div class="tx">  onError: (msg) =&gt; ElMessage.error(msg),</div></div>
+<div class="row"><div class="no">12</div><div class="tx">  onUnauthorized: () =&gt; {</div></div>
+<div class="row"><div class="no">13</div><div class="tx">    <span class="k">if</span> (!location.hash.includes(<span class="s">&#x27;/login&#x27;</span>)) location.hash = <span class="s">&#x27;#/login&#x27;</span>;</div></div>
+<div class="row"><div class="no">14</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">15</div><div class="tx">});</div></div>
+<div class="row"><div class="no">16</div><div class="tx"> </div></div>
+<div class="row"><div class="no">17</div><div class="tx"><span class="k">export</span> <span class="k">default</span> request;</div></div></div></body></html>

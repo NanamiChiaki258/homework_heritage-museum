@@ -1,0 +1,76 @@
+<!-- 项目库：吸顶筛选条（搜索 / 门类 / 排序）+ 双列卡片 + 上拉加载 -->
+<view class="page">
+  <!-- 吸顶筛选区：滚动时始终能改条件，避免回顶部 -->
+  <view class="bar">
+    <view class="bar__search">
+      <text class="bar__icon">⌕</text>
+      <input
+        class="bar__input"
+        value="{{keywordInput}}"
+        placeholder="搜索项目名称或简介"
+        placeholder-class="bar__ph"
+        confirm-type="search"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+      <text class="bar__clear" wx:if="{{keywordInput}}" bindtap="onClearKeyword">✕</text>
+      <text class="bar__go" bindtap="onSearch">搜索</text>
+    </view>
+
+    <scroll-view class="chips" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="chips__inner">
+        <view class="chip {{categoryId === 0 ? 'chip--on' : ''}}" data-cat="0" bindtap="onCategory">全部</view>
+        <view
+          class="chip {{categoryId === item.id ? 'chip--on' : ''}}"
+          wx:for="{{categories}}"
+          wx:key="id"
+          data-cat="{{item.id}}"
+          bindtap="onCategory"
+        >{{item.name}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 结果概览与排序 -->
+  <view class="meta">
+    <view class="meta__left">
+      <text class="meta__total">共 <text class="meta__num serif">{{total}}</text> 个项目</text>
+      <text class="meta__kw" wx:if="{{keyword}}">· 「{{keyword}}」</text>
+    </view>
+
+    <view class="meta__right">
+      <text class="pill {{sort === 'latest' ? 'pill--on' : ''}}" data-sort="latest" bindtap="onSort">最近更新</text>
+      <text class="pill {{sort === 'hot' ? 'pill--on' : ''}}" data-sort="hot" bindtap="onSort">浏览最多</text>
+    </view>
+  </view>
+
+  <state-view
+    state="{{state}}"
+    text="{{state === 'loading' ? '正在检索档案' : emptyText}}"
+    hint="{{state === 'error' ? errMsg : (state === 'empty' ? '换个关键词或门类试试' : '')}}"
+    bind:retry="onRetry"
+  />
+
+  <!-- 双列卡片 -->
+  <view class="grid" wx:if="{{state === 'ready'}}">
+    <view class="grid__col" wx:for="{{list}}" wx:key="id">
+      <item-card item="{{item}}" layout="grid" bind:open="onOpenItem" />
+    </view>
+  </view>
+
+  <!-- 分页尾部状态 -->
+  <view class="more" wx:if="{{state === 'ready'}}">
+    <view class="more__spin" wx:if="{{loadingMore}}"></view>
+    <text class="more__text" wx:if="{{loadingMore}}">正在加载更多</text>
+    <text class="more__text" wx:elif="{{hasMore}}">上拉加载更多</text>
+    <text class="more__text" wx:else>已经到底了</text>
+  </view>
+
+  <view class="src">
+    <text class="{{modeCls}}">{{modeText}}</text>
+    <text class="src__text" wx:if="{{modeText === '在线数据'}}">与 PC 管理端、门户同一份数据</text>
+    <text class="src__text" wx:else>接口不可达，展示随包快照</text>
+  </view>
+
+  <view class="gap-l"></view>
+</view>

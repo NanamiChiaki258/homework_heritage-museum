@@ -1,0 +1,173 @@
+/* =============================================================
+   《非遗·迹》小程序 —— 全局基础样式
+   品牌色与 PC 管理端、门户保持一致：
+     纸色 #f7f3ec / 墨色 #241f1b / 木棕 #6b4f3a / 鎏金 #b08954
+   为兼容低版本基础库，这里不使用 CSS 变量，色值直接写字面量。
+   ============================================================= */
+
+page {
+  min-height: 100%;
+  background: #f7f3ec;
+  color: #241f1b;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+image,
+scroll-view,
+button,
+input {
+  box-sizing: border-box;
+}
+
+/* ---------------- 布局 ---------------- */
+.shell {
+  padding: 0 28rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 26rpx -14rpx rgba(60, 46, 36, 0.3);
+}
+
+.hairline {
+  height: 1rpx;
+  background: #ece2d3;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.row--between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------------- 文本 ---------------- */
+.muted {
+  color: #8b8177;
+}
+
+.ink2 {
+  color: #4b433c;
+}
+
+.sec-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.sec-sub {
+  font-size: 22rpx;
+  color: #8b8177;
+  letter-spacing: 2rpx;
+}
+
+.serif {
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+}
+
+/* ---------------- 标签 ---------------- */
+.badge {
+  display: inline-block;
+  padding: 2rpx 14rpx;
+  border-radius: 100rpx;
+  font-size: 20rpx;
+  line-height: 1.7;
+  background: #f0e9df;
+  color: #6b4f3a;
+}
+
+.badge--online {
+  background: #e7f0e4;
+  color: #43663a;
+}
+
+.badge--offline {
+  background: #fbeedd;
+  color: #96602a;
+}
+
+.lv {
+  display: inline-block;
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+  line-height: 1.7;
+  background: #f2ece2;
+  color: #6b4f3a;
+  border: 1rpx solid #e0d2bd;
+}
+
+.lv--national {
+  background: #f7e9e6;
+  color: #9a4a3c;
+  border-color: #edd3cc;
+}
+
+.lv--province {
+  background: #eef0e6;
+  color: #5d6b45;
+  border-color: #dde2cf;
+}
+
+.lv--city {
+  background: #eaf0f2;
+  color: #47636b;
+  border-color: #d5e2e5;
+}
+
+/* ---------------- 按钮 ---------------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 100rpx;
+  font-size: 30rpx;
+  background: #6b4f3a;
+  color: #fdfaf5;
+  border: none;
+}
+
+.btn::after {
+  border: none;
+}
+
+.btn--ghost {
+  background: #ffffff;
+  color: #6b4f3a;
+  border: 1rpx solid #dccdb9;
+}
+
+.btn--sm {
+  height: 64rpx;
+  padding: 0 30rpx;
+  font-size: 26rpx;
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+}
+
+/* ---------------- 间隔 ---------------- */
+.gap-s {
+  height: 16rpx;
+}
+
+.gap-m {
+  height: 28rpx;
+}
+
+.gap-l {
+  height: 48rpx;
+}

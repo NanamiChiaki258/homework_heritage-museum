@@ -1,0 +1,17 @@
+<!-- 三态占位：loading / empty / error，统一各页的等待与失败表现 -->
+<view class="sv" wx:if="{{state !== 'ready'}}">
+  <view class="sv__spin" wx:if="{{state === 'loading'}}"></view>
+  <view class="sv__mark" wx:elif="{{state === 'empty'}}">
+    <text class="sv__glyph serif">空</text>
+  </view>
+  <view class="sv__mark sv__mark--err" wx:else>
+    <text class="sv__glyph serif">!</text>
+  </view>
+
+  <text class="sv__text">{{text}}</text>
+  <text class="sv__hint" wx:if="{{hint}}">{{hint}}</text>
+
+  <button class="btn btn--ghost btn--sm sv__btn" wx:if="{{state === 'error'}}" bindtap="onRetry">
+    重试
+  </button>
+</view>

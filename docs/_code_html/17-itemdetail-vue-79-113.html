@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">portal/src/views/ItemDetail.vue</span><span class="r">第 79–113 行</span></div><div class="code"><div class="row"><div class="no">79</div><div class="tx"><span class="k">async</span> <span class="k">function</span> onFav() {</div></div>
+<div class="row"><div class="no">80</div><div class="tx">  <span class="k">if</span> (!session.token) {</div></div>
+<div class="row"><div class="no">81</div><div class="tx">    pendingFav.value = <span class="k">true</span>;</div></div>
+<div class="row"><div class="no">82</div><div class="tx">    openLogin(<span class="s">&#x27;登录后可收藏，收藏会在 PC 与移动端同步&#x27;</span>);</div></div>
+<div class="row"><div class="no">83</div><div class="tx">    <span class="k">return</span>;</div></div>
+<div class="row"><div class="no">84</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">85</div><div class="tx">  favBusy.value = <span class="k">true</span>;</div></div>
+<div class="row"><div class="no">86</div><div class="tx">  <span class="k">try</span> {</div></div>
+<div class="row"><div class="no">87</div><div class="tx">    <span class="k">const</span> res = <span class="k">await</span> toggleFavorite(item.value.id);</div></div>
+<div class="row"><div class="no">88</div><div class="tx">    <span class="k">if</span> (res) {</div></div>
+<div class="row"><div class="no">89</div><div class="tx">      item.value.favorite_count = res.favoriteCount;</div></div>
+<div class="row"><div class="no">90</div><div class="tx">      ElMessage.success(res.favorited ? <span class="s">&#x27;已加入收藏&#x27;</span> : <span class="s">&#x27;已取消收藏&#x27;</span>);</div></div>
+<div class="row"><div class="no">91</div><div class="tx">    }</div></div>
+<div class="row"><div class="no">92</div><div class="tx">  } <span class="k">finally</span> {</div></div>
+<div class="row"><div class="no">93</div><div class="tx">    favBusy.value = <span class="k">false</span>;</div></div>
+<div class="row"><div class="no">94</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">95</div><div class="tx">}</div></div>
+<div class="row"><div class="no">96</div><div class="tx"> </div></div>
+<div class="row"><div class="no">97</div><div class="tx"><span class="c">// 登录完成 → 自动完成刚才被拦截的收藏；关闭弹窗未登录则放弃这次意图</span></div></div>
+<div class="row"><div class="no">98</div><div class="tx">watch(</div></div>
+<div class="row"><div class="no">99</div><div class="tx">  () =&gt; session.token,</div></div>
+<div class="row"><div class="no">100</div><div class="tx">  (t) =&gt; {</div></div>
+<div class="row"><div class="no">101</div><div class="tx">    <span class="k">if</span> (t &amp;&amp; pendingFav.value) {</div></div>
+<div class="row"><div class="no">102</div><div class="tx">      pendingFav.value = <span class="k">false</span>;</div></div>
+<div class="row"><div class="no">103</div><div class="tx">      onFav();</div></div>
+<div class="row"><div class="no">104</div><div class="tx">    }</div></div>
+<div class="row"><div class="no">105</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">106</div><div class="tx">);</div></div>
+<div class="row"><div class="no">107</div><div class="tx"> </div></div>
+<div class="row"><div class="no">108</div><div class="tx">watch(</div></div>
+<div class="row"><div class="no">109</div><div class="tx">  () =&gt; session.loginOpen,</div></div>
+<div class="row"><div class="no">110</div><div class="tx">  (open) =&gt; {</div></div>
+<div class="row"><div class="no">111</div><div class="tx">    <span class="k">if</span> (!open &amp;&amp; !session.token) pendingFav.value = <span class="k">false</span>;</div></div>
+<div class="row"><div class="no">112</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">113</div><div class="tx">);</div></div></div></body></html>

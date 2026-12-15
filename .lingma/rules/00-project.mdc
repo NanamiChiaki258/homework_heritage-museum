@@ -1,0 +1,45 @@
+---
+description: 《非遗·迹》项目总则：技术栈、目录职责、命名与提交约定
+globs: 
+alwaysApply: true
+---
+
+# 项目总则
+
+## 项目定位
+《非遗·迹》本地非遗数字展馆。PC 管理端负责内容生产，uni-app 移动端负责沉浸浏览，两端**共用同一套后端接口**，不允许另起一套 mock 或第二套 API。
+
+## 技术栈（不得擅自替换）
+| 层 | 选型 | 说明 |
+|---|---|---|
+| 后端 | Express 4 + better-sqlite3 | 开发态 SQLite，DDL 双版本并存 |
+| PC 端 | Vue 3 + Vite + Element Plus + Pinia + Vue Router | 管理端，`admin/` |
+| 移动端 | uni-app Vue 3（HBuilderX 原生工程） | 移动端，`mobile/` |
+| 鉴权 | JWT（HS256，8h 过期） | 无会话存储，前端存 localStorage |
+
+## 目录职责（新增文件必须落在正确层级）
+```
+server/src/routes      路由与权限矩阵（只做挂载，不写业务）
+server/src/controllers 控制器（取参 → 调 service → 统一响应）
+server/src/services    业务与 SQL（唯一允许写 SQL 的位置）
+server/src/middleware  鉴权、限流、错误处理
+server/src/utils       响应体、校验工具
+admin/src/api          接口封装（request.js 拦截器 + index.js 方法表）
+mobile/common          config.js（BASE_URL）、request.js（请求封装）
+docs                   交付文档与生成脚本
+```
+
+## 命名约定
+- 文件：`kebab-case.js`；service 以 `.service.js` 结尾
+- 变量/函数：`camelCase`；常量：`UPPER_SNAKE_CASE`
+- 数据库字段：`snake_case`；接口出参：`camelCase`（在 service 层显式映射，不直接透传行对象）
+- 响应字段固定三件套：`{ code, message, data }`
+
+## Git 提交
+- 前缀：`feat:` / `fix:` / `docs:` / `refactor:`
+- 一次提交只做一个主题；文档与代码可同提交但需在正文分条列出
+
+## 禁止项
+- 禁止在 `admin/` 或 `mobile/` 内直连数据库或硬编码数据充当接口
+- 禁止提交 `node_modules/`、`*.db`、`uploads/_raw/`、`unpackage/`
+- 禁止把图片以 base64 存入数据库

@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "项目详情",
+  "usingComponents": {
+    "item-card": "/components/item-card/item-card",
+    "state-view": "/components/state-view/state-view"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

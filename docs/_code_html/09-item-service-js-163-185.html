@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">server/src/services/item.service.js</span><span class="r">第 163–185 行</span></div><div class="code"><div class="row"><div class="no">163</div><div class="tx"><span class="k">function</span> insertChildren(itemId, p) {</div></div>
+<div class="row"><div class="no">164</div><div class="tx">  <span class="k">const</span> stmtImg = db.prepare(<span class="s">&#x27;INSERT INTO item_images (item_id, url, caption, sort) VALUES (?, ?, ?, ?)&#x27;</span>);</div></div>
+<div class="row"><div class="no">165</div><div class="tx">  p.images.forEach((img) =&gt; stmtImg.run(itemId, img.url, img.caption, img.sort));</div></div>
+<div class="row"><div class="no">166</div><div class="tx"> </div></div>
+<div class="row"><div class="no">167</div><div class="tx">  <span class="k">const</span> stmtTl = db.prepare(</div></div>
+<div class="row"><div class="no">168</div><div class="tx">    <span class="s">&#x27;INSERT INTO timeline_events (item_id, year_label, title, description, sort) VALUES (?, ?, ?, ?, ?)&#x27;</span></div></div>
+<div class="row"><div class="no">169</div><div class="tx">  );</div></div>
+<div class="row"><div class="no">170</div><div class="tx">  p.timeline.forEach((t) =&gt; stmtTl.run(itemId, t.yearLabel, t.title, t.description, t.sort));</div></div>
+<div class="row"><div class="no">171</div><div class="tx">}</div></div>
+<div class="row"><div class="no">172</div><div class="tx"> </div></div>
+<div class="row"><div class="no">173</div><div class="tx"><span class="c">/** 更新（图集与时间轴采用「全量替换」，逻辑最简单也最不容易出现孤儿数据） */</span></div></div>
+<div class="row"><div class="no">174</div><div class="tx"><span class="k">function</span> update(id, body) {</div></div>
+<div class="row"><div class="no">175</div><div class="tx">  <span class="k">const</span> exist = db.prepare(<span class="s">&#x27;SELECT id FROM items WHERE id = ?&#x27;</span>).<span class="k">get</span>(id);</div></div>
+<div class="row"><div class="no">176</div><div class="tx">  <span class="k">if</span> (!exist) <span class="k">throw</span> <span class="k">new</span> BizError(CODES.NOT_FOUND, <span class="s">&#x27;非遗项目不存在&#x27;</span>);</div></div>
+<div class="row"><div class="no">177</div><div class="tx">  <span class="k">const</span> p = normalizePayload(body);</div></div>
+<div class="row"><div class="no">178</div><div class="tx"> </div></div>
+<div class="row"><div class="no">179</div><div class="tx">  <span class="k">const</span> tx = db.transaction(() =&gt; {</div></div>
+<div class="row"><div class="no">180</div><div class="tx">    db.prepare(</div></div>
+<div class="row"><div class="no">181</div><div class="tx">      `UPDATE items</div></div>
+<div class="row"><div class="no">182</div><div class="tx">          SET title = @title, category_id = @categoryId, summary = @summary,</div></div>
+<div class="row"><div class="no">183</div><div class="tx">              cover_url = @coverUrl, video_url = @videoUrl, content = @content, region = @region,</div></div>
+<div class="row"><div class="no">184</div><div class="tx">              heritage_level = @heritageLevel, inheritor = @inheritor, year = @year,</div></div>
+<div class="row"><div class="no">185</div><div class="tx">              status = @status, updated_at = datetime(<span class="s">&#x27;now&#x27;</span>,<span class="s">&#x27;localtime&#x27;</span>)</div></div></div></body></html>

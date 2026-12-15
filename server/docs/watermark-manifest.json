@@ -1,0 +1,597 @@
+{
+  "version": 1,
+  "generator": "server/scripts/watermark-ai.js",
+  "badge": {
+    "text": "AI 生成",
+    "position": "右下角",
+    "widthRatio": 0.268,
+    "heightRatio": 0.098,
+    "radiusRatio": 0.022,
+    "marginRatio": 0.006,
+    "fontRatio": 0.047,
+    "fill": "#211912 (alpha 0.96)",
+    "textColor": "#fff8ec",
+    "starColor": "#f0c987",
+    "font": "Microsoft YaHei Bold"
+  },
+  "updatedAt": "2026-12-15T08:27:45.408Z",
+  "total": 64,
+  "files": [
+    {
+      "path": "server/uploads/covers/01-suxiu.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 258660,
+      "sha256": "42ebb2841613162365f91b4d07de7035350848736924ad335fc6df87bdc3fe12",
+      "sha256Before": "982c02d7e85b850df093cb35b73380737611f6c0fd0d4630fcbbb28615618817",
+      "watermarkedAt": "2026-12-15T08:27:38.004Z"
+    },
+    {
+      "path": "server/uploads/covers/02-cizhi.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 243440,
+      "sha256": "8c5493c40b95df7441f23e8a175f8bc2305ad4432038d63bd05e8edde7e7316d",
+      "sha256Before": "c8b7f5eec580b28b1ac3131765d7fd10c300d26dfea9c30cfa6d389131666ce2",
+      "watermarkedAt": "2026-12-15T08:27:38.155Z"
+    },
+    {
+      "path": "server/uploads/covers/03-kunqu.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 218238,
+      "sha256": "b932dcd3a9764795254ae61d55d098e238347d881ac36a2b11e105fe04387870",
+      "sha256Before": "0fa63cf3c2c1f406849cefdbc652be72e73f672d7e4bef7c19b19d20eb2b1d29",
+      "watermarkedAt": "2026-12-15T08:27:38.308Z"
+    },
+    {
+      "path": "server/uploads/covers/04-qingci.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 167768,
+      "sha256": "2897266d19310e45ba90c8bae1b0a5c94b2ea9e6b233d7366718d64aaef7cd3d",
+      "sha256Before": "ad1b817bd6b58c29998e45803b5ac6aae766276627abae6f50660697126edeeb",
+      "watermarkedAt": "2026-12-15T08:27:38.458Z"
+    },
+    {
+      "path": "server/uploads/covers/05-jianzhi.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 225126,
+      "sha256": "7e0d3b4ade1b184d452865891281640d52c14d67000056f414a7390747686da6",
+      "sha256Before": "f615f7a319e97a0b9e0b7d2693d940cfd18adfb439f0ccda8098e1108940809b",
+      "watermarkedAt": "2026-12-15T08:27:38.634Z"
+    },
+    {
+      "path": "server/uploads/covers/06-piying.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 140038,
+      "sha256": "67f90ecc143306016031e5773aa1acc62810999772110b8f197cd1bc640faffc",
+      "sha256Before": "a2e75160d9c78dba9fae787d230eceb68c3eeabd4ddb33e3cf4254a8601c7364",
+      "watermarkedAt": "2026-12-15T08:27:38.762Z"
+    },
+    {
+      "path": "server/uploads/covers/07-maosun.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 269924,
+      "sha256": "7b7e17a45a7b81dd93725905c20c50fe87a2865e80af0cf91142c2b486d860e2",
+      "sha256Before": "a0a80bf7eb4328a10def182cd5580fea2ec50ef693878f1283858c27b29f0503",
+      "watermarkedAt": "2026-12-15T08:27:38.912Z"
+    },
+    {
+      "path": "server/uploads/covers/08-yinshi.webp",
+      "width": 1200,
+      "height": 800,
+      "bytes": 205226,
+      "sha256": "a3a51f944f6c6acfa93932090035db07992ce42c3cffdeb2763f45d18731e269",
+      "sha256Before": "c0d148b34ad46dac34e3ebe6ada983742cc49b4f2fa5ed9ea9fd6cdf68c77622",
+      "watermarkedAt": "2026-12-15T08:27:39.051Z"
+    },
+    {
+      "path": "server/uploads/gallery/01-suxiu-2.webp",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 275696,
+      "sha256": "812ce9a4bac5f23ab8fe9ed4d2059c3347dc4dca987bb285b21be57fb01b6311",
+      "sha256Before": "03a571aacf8c62eb4345892ca46c53d7f59fff36e4f691cf96fe4e85d3775e82",
+      "watermarkedAt": "2026-12-15T08:27:39.207Z"
+    },
+    {
+      "path": "server/uploads/gallery/01-suxiu-3.webp",
+      "width": 1000,
+      "height": 667,
+      "bytes": 170076,
+      "sha256": "0e09976ca05ece2808609c4f85c770e623807f5f2946a6a0ee8a3f13597922cd",
+      "sha256Before": "5f789db0fc8ecc497bf42a11892b4867b2be8bb92a463487a2fce23720b1884f",
+      "watermarkedAt": "2026-12-15T08:27:39.314Z"
+    },
+    {
+      "path": "server/uploads/gallery/02-cizhi-2.webp",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 94516,
+      "sha256": "e5dc17deb6ac5d2020a658366a0fbab378da2f28361c6f94f433be2ad8a2745b",
+      "sha256Before": "41326236e43af538af3fc4bf0e65017fa6cfda606800c7cb7fcb2d4eb2b8a446",
+      "watermarkedAt": "2026-12-15T08:27:39.434Z"
+    },
+    {
+      "path": "server/uploads/gallery/02-cizhi-3.webp",
+      "width": 1000,
+      "height": 667,
+      "bytes": 158210,
+      "sha256": "49fea0a34cca0faccaa8299917d8ac73cd122b41895fe794adce27af1c44915e",
+      "sha256Before": "2c73bcc962434e22e9a8e2f7c830692a7faf0184ed9129da02b60482a2a6a8a8",
+      "watermarkedAt": "2026-12-15T08:27:39.539Z"
+    },
+    {
+      "path": "server/uploads/gallery/03-kunqu-2.webp",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 180408,
+      "sha256": "3c9ce3b66fd450a5475f7af6cff846dd37827e25fdc6d4fe8749904e42023661",
+      "sha256Before": "85c735da609d15fd1ccacc582f195ac143fa6c55329bf7298443bab0a810b32e",
+      "watermarkedAt": "2026-12-15T08:27:39.682Z"
+    },
+    {
+      "path": "server/uploads/gallery/03-kunqu-3.webp",
+      "width": 1000,
+      "height": 667,
+      "bytes": 142102,
+      "sha256": "9e92c90c4241cd81a39733c6b6677d96e031c894678b73286df2738fb785b929",
+      "sha256Before": "867412138d3d7d65e2ec7ec6837623c41fceda6953e11a1abec30b5dbdeae24f",
+      "watermarkedAt": "2026-12-15T08:27:39.784Z"
+    },
+    {
+      "path": "server/uploads/gallery/04-qingci-2.webp",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 118072,
+      "sha256": "5c540c84a232599f7d1d8f7db3533f0507d94edf195938e9e16d2f5a5b0ef850",
+      "sha256Before": "84f2da23c1fff5b3dda30c78e01d98e068736b19063a3a80229e7960f949dfb2",
+      "watermarkedAt": "2026-12-15T08:27:39.907Z"
+    },
+    {
+      "path": "server/uploads/gallery/04-qingci-3.webp",
+      "width": 1000,
+      "height": 667,
+      "bytes": 99852,
+      "sha256": "19d51fd093905d09da5699761a06346c63ce773b773ded0aac2202f176b3339b",
+      "sha256Before": "36c8629e942772a18c87c24d40ecc49d702aab1516cdffd2879b864943da0ea6",
+      "watermarkedAt": "2026-12-15T08:27:40.008Z"
+    },
+    {
+      "path": "server/uploads/gallery/05-jianzhi-2.webp",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 152474,
+      "sha256": "b83ff45ef5b9c1c7542920fec7a6cbc5bcc92e5e68a39487a337dc573a93d04a",
+      "sha256Before": "c1930e21d2a476b322020b468b71a6d7d2cbd494a2b99ba0aea636c8c9501baf",
+      "watermarkedAt": "2026-12-15T08:27:40.144Z"
+    },
+    {
+      "path": "server/uploads/gallery/05-jianzhi-3.webp",
+      "width": 1000,
+      "height": 667,
+      "bytes": 155228,
+      "sha256": "5dba43ec4d6b65e1541a67075082fe4a37ad80e76f12c1385f1615ba38a7aefe",
+      "sha256Before": "da777a7d6132cf69ca62c696ccf19b1d40ff8858df1d48b1ba69bcc35fffc0eb",
+      "watermarkedAt": "2026-12-15T08:27:40.243Z"
+    },
+    {
+      "path": "server/uploads/gallery/06-piying-2.webp",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 96536,
+      "sha256": "4f547d403d2a8175f2b62fbd8868e9ce2a1f9c8a4a08e10bad80479053722f50",
+      "sha256Before": "9da90d9fe4182b28782b8132a6a52d71eaf63fe17d2246ea168d5ebac5841ccf",
+      "watermarkedAt": "2026-12-15T08:27:40.368Z"
+    },
+    {
+      "path": "server/uploads/gallery/06-piying-3.webp",
+      "width": 1000,
+      "height": 667,
+      "bytes": 112812,
+      "sha256": "c107051719db774501558a588a5a989224f3dd573c4176d058ed8bae9572c58e",
+      "sha256Before": "90b626526b5541fcd6b6b13a89f3ef27e4ebf724de78cf95b2c6b4791907ee6e",
+      "watermarkedAt": "2026-12-15T08:27:40.466Z"
+    },
+    {
+      "path": "server/uploads/gallery/07-maosun-2.webp",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 163404,
+      "sha256": "6ab0fefff81240d48299657c35f98635dbf507eeb574ec2a6722657e24e8704e",
+      "sha256Before": "eac0e731c1a537209661f7c8fff27ce1ef3f88446b0cdc0ed381b7842b762894",
+      "watermarkedAt": "2026-12-15T08:27:40.614Z"
+    },
+    {
+      "path": "server/uploads/gallery/07-maosun-3.webp",
+      "width": 1000,
+      "height": 667,
+      "bytes": 182902,
+      "sha256": "0d0f9c58bbd6adc4c508ad2faf2a66c0f4747c5291d33871d2537a1a7ce955cd",
+      "sha256Before": "211968ec6dfd488fa5e363b195922a8c6f570c92b53dccaa3afdb467c94459b5",
+      "watermarkedAt": "2026-12-15T08:27:40.735Z"
+    },
+    {
+      "path": "server/uploads/gallery/08-yinshi-2.webp",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 213396,
+      "sha256": "fd8f7134cc15093397be2894c125cc7f4b13dad26c9d1753dee5306d81bdffe2",
+      "sha256Before": "060bb57a02bcd6d60ec19eb76d1056e49ba199a1ac0570527611d7df32367045",
+      "watermarkedAt": "2026-12-15T08:27:40.932Z"
+    },
+    {
+      "path": "server/uploads/gallery/08-yinshi-3.webp",
+      "width": 1000,
+      "height": 667,
+      "bytes": 141084,
+      "sha256": "66b5c232a0086a5306016bbf8eccdb8a1f44e144d233282cbdf9306080c55312",
+      "sha256Before": "ec6969ac0501158f6f3c5bdba05c50d10911816b6fb2fa9f2d2c43bf8f52399a",
+      "watermarkedAt": "2026-12-15T08:27:41.069Z"
+    },
+    {
+      "path": "server/uploads/_raw/中国传统非遗主题插画_一扇旧木窗上贴着红色剪纸窗花_剪纸图案_2026-12-12T14-45-44.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 4059508,
+      "sha256": "1c5835fdee9af1d3246b5233ca20116659b0116c344928a8ffddeafad786b758",
+      "sha256Before": "4c4ee2d2b2917d10cd55c16b33d4298c531e57b6178b207b0902ccf667cd584b",
+      "watermarkedAt": "2026-12-15T08:27:41.389Z"
+    },
+    {
+      "path": "server/uploads/_raw/中国传统非遗主题插画_三只梅子青釉龙泉青瓷瓶静置于木案上_釉_2026-12-12T14-45-17.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3892402,
+      "sha256": "c3b3f553f48cb23a6b0b8e21a77f108edf24b6c59041bfbe4dfef43200c12498",
+      "sha256Before": "9d6670cc178ff775876067ca0bffcbe6e2a1a50c87bd7d699559641ae23dd472",
+      "watermarkedAt": "2026-12-15T08:27:41.682Z"
+    },
+    {
+      "path": "server/uploads/_raw/中国传统非遗主题插画_传统木构建筑斗拱层叠挑出的结构特写_旁_2026-12-12T14-46-24.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 4179408,
+      "sha256": "d0978f938add212501d279817f1482fbd4d7ff3c4b25d8e7c1584538caacf318",
+      "sha256Before": "266a569de5d7386303e7dbc3c586690ae4dac7316ec156b6b4a244b2a3fac39a",
+      "watermarkedAt": "2026-12-15T08:27:41.968Z"
+    },
+    {
+      "path": "server/uploads/_raw/中国传统非遗主题插画_暗室中一方白布灯幕_幕上投影出一尊雕刻_2026-12-12T14-46-05.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3394877,
+      "sha256": "22f28c24c4aeb36810e82b65e7d21ae7c74540beacf6274361ae812398f39c4f",
+      "sha256Before": "7c1d4522ff4f472bbfcb3392bd8b438d4432205d23f6bff7837c5e9c65872cf7",
+      "watermarkedAt": "2026-12-15T08:27:42.295Z"
+    },
+    {
+      "path": "server/uploads/_raw/中国传统非遗主题插画_空荡的古戏台上一袭昆曲戏服的水袖扬起的_2026-12-12T14-44-57.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3986755,
+      "sha256": "6ed829e6aa5788cda7a4c61d581db5cba37c449dd02e9c13bc2135f92866ca3e",
+      "sha256Before": "9bc81243beff6240969a883697cfe22d83e72421f16f12d5f7cb4272e6857e28",
+      "watermarkedAt": "2026-12-15T08:27:42.567Z"
+    },
+    {
+      "path": "server/uploads/_raw/中国传统非遗主题插画_绷紧的圆形绣绷上呈现双面绣团扇_旁边散_2026-12-12T14-44-11.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 4192442,
+      "sha256": "a3c37e61d97fb0b565839b6d55b6a05a9adae3fd915a0787c8de4c2ecc117daa",
+      "sha256Before": "ade582580e9e8950c8f4410478d183b2ca82348fe3029f0326a1d9f2c36121ad",
+      "watermarkedAt": "2026-12-15T08:27:42.851Z"
+    },
+    {
+      "path": "server/uploads/_raw/中国传统非遗主题插画_苗族银饰银冠与顶圈静置于深色粗布上_錾_2026-12-12T14-46-45.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3562748,
+      "sha256": "86cd6735055c55d31ac49e4fa023343f4c40f81763568a7fdee69627c644091e",
+      "sha256Before": "4b814f9da9d3990f8c73639c255a3231ad97d3c82e8ef1bbae42130a0a00ecd0",
+      "watermarkedAt": "2026-12-15T08:27:43.174Z"
+    },
+    {
+      "path": "server/uploads/_raw/中国传统非遗主题插画_陶轮上一只正在成型的青花瓷瓶_匠人沾满_2026-12-12T14-44-33.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 4014051,
+      "sha256": "45b4e05d0b353b830ba94da2aa5fa400a3af7da2b00b85d475e505a8806a0200",
+      "sha256Before": "1d8afcfe4b83852c39d8960f965e3cbab92049caff74963f8d9920a2addcae8c",
+      "watermarkedAt": "2026-12-15T08:27:43.450Z"
+    },
+    {
+      "path": "server/uploads/_raw/剪纸工艺细节特写_刻刀在红纸上镂刻出鲤鱼鳞纹与莲瓣_纸屑散落_2026-12-12T14-48-42.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2757341,
+      "sha256": "139e345782326d8ce1d4e70fd93a8c1f5f2f0a9c072f109759d40531d15f0437",
+      "sha256Before": "fb8a6ff0e0fce466a2b12ef3dad35996b3bd3eab5183638c5f7750b624230ad6",
+      "watermarkedAt": "2026-12-15T08:27:43.634Z"
+    },
+    {
+      "path": "server/uploads/_raw/昆曲戏服工艺细节特写_戏衣上的盘金银绣纹样与头面点翠饰物_丝_2026-12-12T14-47-58.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2687842,
+      "sha256": "243ed1fb35031d451f1db1d8b1f2d1acc7302ff0c4f8d26836302d04d6f02245",
+      "sha256Before": "5ab0d6c32bed8adc659cadad67359b8b6c1cd5ac4a2efa0f850088c1081f6e22",
+      "watermarkedAt": "2026-12-15T08:27:43.817Z"
+    },
+    {
+      "path": "server/uploads/_raw/榫卯工艺细节特写_燕尾榫两根木料咬合的剖面_木纹与凿眼痕迹清_2026-12-12T14-49-12.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2469853,
+      "sha256": "1f358f4711bb324a9899f58ac7dcd74a65f80087fe131708ca38646f6a26666d",
+      "sha256Before": "f00c055876c3fb61d3209eaf215150793b36840a1b08d78e0d5ff9d6bd02ead6",
+      "watermarkedAt": "2026-12-15T08:27:44.031Z"
+    },
+    {
+      "path": "server/uploads/_raw/皮影工艺细节特写_驴皮影人手臂关节处的缀结与铁丝活动结构_皮_2026-12-12T14-49-02.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2598737,
+      "sha256": "ae8cf53622fd0053349364578cd6879df6c1404e9a452f33cfbfa713a4a7681b",
+      "sha256Before": "d1042e2858ad1a52bde454b4b7873725b246a1042241a381c2389efda619341e",
+      "watermarkedAt": "2026-12-15T08:27:44.210Z"
+    },
+    {
+      "path": "server/uploads/_raw/苏绣工艺细节特写_绣面针脚放大_双面绣正反两面异色异样_彩色_2026-12-12T14-47-19.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2938591,
+      "sha256": "f7ebb3f981175e84c05c94139900b5133f3d8ba2df7caee146fc219970d68b2e",
+      "sha256Before": "916952163bc893bbba77c2ba0c908587cfe1a44f3c081d17c528e9b1a8ce25ad",
+      "watermarkedAt": "2026-12-15T08:27:44.388Z"
+    },
+    {
+      "path": "server/uploads/_raw/苗族银饰工艺细节特写_银片上錾刻的蝴蝶妈妈纹与鸟纹_细如发丝_2026-12-12T14-49-32.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2833055,
+      "sha256": "2427cd7a8aab29d7110de68475ab4661182c2643cbfe94fa84d921307d6fcee9",
+      "sha256Before": "72aebb6a5ce3e9a035de531fca997774f574beff27b6871e207217bfce356d9a",
+      "watermarkedAt": "2026-12-15T08:27:44.573Z"
+    },
+    {
+      "path": "server/uploads/_raw/青花瓷绘制工艺细节特写_毛笔蘸钴蓝料在素坯上分水晕染_蓝白层_2026-12-12T14-47-37.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2552698,
+      "sha256": "b0b01da59d08a9ed67d94db5ac5937515f1ab3bd935113a32a3acb7a97c1d511",
+      "sha256Before": "41eb3cbee136589eb31b32c3a66b362d9c5ab86907ec25c13ac98e25764b2dec",
+      "watermarkedAt": "2026-12-15T08:27:44.745Z"
+    },
+    {
+      "path": "server/uploads/_raw/龙泉青瓷工艺细节特写_梅子青釉面开片的冰裂纹放大_釉层肥厚如_2026-12-12T14-48-17.png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 2574482,
+      "sha256": "3f8e6fe5e65f4552bf6622870e33a6393e232c161e1a4b85a24c357d0d616f79",
+      "sha256Before": "c9a15c0716a32fde8f9c68d2ee3ee756b312fe670beeb3c5291b44ddc86fa8a5",
+      "watermarkedAt": "2026-12-15T08:27:44.926Z"
+    },
+    {
+      "path": "miniprogram/assets/covers/01-suxiu.jpg",
+      "width": 560,
+      "height": 373,
+      "bytes": 54247,
+      "sha256": "573d286ac68bef2776e99648333dfc278beb0b391d5b3e196de715629e64ad63",
+      "sha256Before": "ccbe5d09827335e1b602f469f0f00f4245e21cb81fd4ec71bf93c1355b650542",
+      "watermarkedAt": "2026-12-15T08:27:44.949Z"
+    },
+    {
+      "path": "miniprogram/assets/covers/02-cizhi.jpg",
+      "width": 560,
+      "height": 373,
+      "bytes": 52145,
+      "sha256": "6e1734c41fdcf003821328b38e696bffafbbe409890319e0b73a5aa121c0cffa",
+      "sha256Before": "d927e26a926ed2f6bae87b5a300ab7c3c675fe608d9322012c15330a4228f5e6",
+      "watermarkedAt": "2026-12-15T08:27:44.968Z"
+    },
+    {
+      "path": "miniprogram/assets/covers/03-kunqu.jpg",
+      "width": 560,
+      "height": 373,
+      "bytes": 46682,
+      "sha256": "8d988475f14b7cc708f906e7af38277344efccc2f396029a47759b1425c176de",
+      "sha256Before": "afe2cd6e35df823479e3207508e54aad94db613995310f3dd81b949ea79fd023",
+      "watermarkedAt": "2026-12-15T08:27:44.991Z"
+    },
+    {
+      "path": "miniprogram/assets/covers/04-qingci.jpg",
+      "width": 560,
+      "height": 373,
+      "bytes": 39101,
+      "sha256": "4a46db82bf6e83231143b5e8c43722845dd92c64b15aa752e1acc72592aca95e",
+      "sha256Before": "cbf7882f9bbba78abae3f9fdfffbb0d4e87b0f7cddc05fb97e3c033e4fd831b6",
+      "watermarkedAt": "2026-12-15T08:27:45.009Z"
+    },
+    {
+      "path": "miniprogram/assets/covers/05-jianzhi.jpg",
+      "width": 560,
+      "height": 373,
+      "bytes": 51152,
+      "sha256": "7a694cc6e50b1fafd24474e5877552c89586a68016836ad9674e314a7ab1bd02",
+      "sha256Before": "6eee8ac2aca9cadaab56d969fb30930680fc606c6bdd8da281ef322c6537fbe2",
+      "watermarkedAt": "2026-12-15T08:27:45.031Z"
+    },
+    {
+      "path": "miniprogram/assets/covers/06-piying.jpg",
+      "width": 560,
+      "height": 373,
+      "bytes": 36865,
+      "sha256": "2a5b79a2cb465e4b279fedab5ee06d7186f640ae3c26c5859446071e492a1f16",
+      "sha256Before": "0b67f9edc4af4016f41c2415b0afa5d9fb1cc692e613b94e19031e7ccb8bbf05",
+      "watermarkedAt": "2026-12-15T08:27:45.051Z"
+    },
+    {
+      "path": "miniprogram/assets/covers/07-maosun.jpg",
+      "width": 560,
+      "height": 373,
+      "bytes": 54210,
+      "sha256": "2c3fb0b17d571e9a9f53ccc15ab3078813d89576cc65800e2536c0756ef73429",
+      "sha256Before": "44db4de8e9f1e5428ad52c298cfea8b18a8659a982ea0f879ed2ccc779888627",
+      "watermarkedAt": "2026-12-15T08:27:45.073Z"
+    },
+    {
+      "path": "miniprogram/assets/covers/08-yinshi.jpg",
+      "width": 560,
+      "height": 373,
+      "bytes": 44002,
+      "sha256": "cb9ebb4efbf373e100d706af3eb43aa72cc5a304d870eaef43dd5f1990619add",
+      "sha256Before": "f9e0a3f5db5b3960cc08a9f0bbbb36eb55de0bfdebc31471218cb5302bcd8618",
+      "watermarkedAt": "2026-12-15T08:27:45.097Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/01-suxiu-2.jpg",
+      "width": 420,
+      "height": 420,
+      "bytes": 54610,
+      "sha256": "908f4ac33872208c37d4a288aaf101eb8800e8ebf430fb911cd3c29a20b091c7",
+      "sha256Before": "bf07b36a760289ab00364c67e7a9a85fa4753f5671bc7cc9b911f0086255a577",
+      "watermarkedAt": "2026-12-15T08:27:45.117Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/01-suxiu-3.jpg",
+      "width": 420,
+      "height": 280,
+      "bytes": 30908,
+      "sha256": "aadab8e4043391ac1f970d99496957f612ccad62507eb21d185811b5c2715461",
+      "sha256Before": "42bbde1edb6bc6b106d3f21dff49fa446bef4a2300fefacfdf07f540ef34ab0a",
+      "watermarkedAt": "2026-12-15T08:27:45.138Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/02-cizhi-2.jpg",
+      "width": 420,
+      "height": 420,
+      "bytes": 31871,
+      "sha256": "209be0106b78f386bb48d58fc45a55b976a1d4d950107e026ca0baa9567866a6",
+      "sha256Before": "5b44299d54629e8b8f3b47feb692849d1c781029922f0a0ea1b1d718c620ad19",
+      "watermarkedAt": "2026-12-15T08:27:45.155Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/02-cizhi-3.jpg",
+      "width": 420,
+      "height": 280,
+      "bytes": 29937,
+      "sha256": "24d491c41e6b2b77f77ca02a1f5e11de9c0e519f32f8fa3480b37af22afa2f44",
+      "sha256Before": "dff7059a9e5107bbf1f4ba34dac3596c816b65def23cc67cfc93baa28364b265",
+      "watermarkedAt": "2026-12-15T08:27:45.175Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/03-kunqu-2.jpg",
+      "width": 420,
+      "height": 420,
+      "bytes": 46346,
+      "sha256": "549278d7fb4ff68496667b729d0459fbbcd0e78cd284d3dd94ac7f429fce3dd8",
+      "sha256Before": "57b55c49c5385d0465974ca5592cc88c4c109fee4712a79c4f0aa971653ae1d5",
+      "watermarkedAt": "2026-12-15T08:27:45.196Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/03-kunqu-3.jpg",
+      "width": 420,
+      "height": 280,
+      "bytes": 27095,
+      "sha256": "d21aea33014bce35cea20034edad3e3e8dff1dbc2ccced9939f8e347d7aed931",
+      "sha256Before": "a77c137eefa75a2f4d530ad7c1ee3884616a311b701ddf3f8ade980fa339e421",
+      "watermarkedAt": "2026-12-15T08:27:45.217Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/04-qingci-2.jpg",
+      "width": 420,
+      "height": 420,
+      "bytes": 29401,
+      "sha256": "03c10034a410210d27cf27bf28d562775d5e7187173738017e00e9335d7fc59a",
+      "sha256Before": "cc2613db05b7e8134ad1555044e3fe515ca710540b0092a2a7ff407c0b669acc",
+      "watermarkedAt": "2026-12-15T08:27:45.236Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/04-qingci-3.jpg",
+      "width": 420,
+      "height": 280,
+      "bytes": 21435,
+      "sha256": "fba052aee746c73e148971ac8287f4b4e3e0dd6a908b71d338caf93010974259",
+      "sha256Before": "2a022582bd9368345ca1575620656056eedf86163d8f18f0bd7a65745c683290",
+      "watermarkedAt": "2026-12-15T08:27:45.254Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/05-jianzhi-2.jpg",
+      "width": 420,
+      "height": 420,
+      "bytes": 42998,
+      "sha256": "a372b16d92cbbd1703632f11c5e12644561b28ad8253ac66ae881b204252113a",
+      "sha256Before": "99d1166103c33450a27fb16d9ed6608d270b3cfb37b94327f0b33b77a32a350b",
+      "watermarkedAt": "2026-12-15T08:27:45.277Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/05-jianzhi-3.jpg",
+      "width": 420,
+      "height": 280,
+      "bytes": 31028,
+      "sha256": "acca8592a9ab4b4cf0d8075b71ed359504b1b46bdbfca4b334be2d5e468f45bb",
+      "sha256Before": "f4bae54660e1bc936d33d15fdbbd540b7854775ca4d75f5255c7f52a0f43ea79",
+      "watermarkedAt": "2026-12-15T08:27:45.300Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/06-piying-2.jpg",
+      "width": 420,
+      "height": 420,
+      "bytes": 32649,
+      "sha256": "670df1c4bd556f9909a2756312cfae1025580158c64ce9221495dfd57d1b20e4",
+      "sha256Before": "75e829b8c6d5a3e41ec9cfb11c5b1c69bc20c4edbecaf1dc0083c6f704fa91f1",
+      "watermarkedAt": "2026-12-15T08:27:45.318Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/06-piying-3.jpg",
+      "width": 420,
+      "height": 280,
+      "bytes": 24795,
+      "sha256": "99f05a4a03ceb5e67421964482b86e344ae0ac2a1a13098ef66a2cb34976cd01",
+      "sha256Before": "239f4b6aea3e4a8d84cc198f1ccbf9d8bcc0eac49df47f4eda42460146d66154",
+      "watermarkedAt": "2026-12-15T08:27:45.335Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/07-maosun-2.jpg",
+      "width": 420,
+      "height": 420,
+      "bytes": 32328,
+      "sha256": "eeeb4d39373a1b0e2cfde3929036455798b478f2399e2fa1b0f164c4ea0072b7",
+      "sha256Before": "bab0432676c4788e966974b993be30b63e64f461f3b589cb179ab53e220a4d90",
+      "watermarkedAt": "2026-12-15T08:27:45.355Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/07-maosun-3.jpg",
+      "width": 420,
+      "height": 280,
+      "bytes": 31032,
+      "sha256": "a9059e4f1dea254ed3f794e9852938e5475c26f2da217c97bfb8d9ba8ec16cb8",
+      "sha256Before": "8ae94569748844a8fa4bafce2a25a46c3c33829c701f3161731eb87160268f1f",
+      "watermarkedAt": "2026-12-15T08:27:45.371Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/08-yinshi-2.jpg",
+      "width": 420,
+      "height": 420,
+      "bytes": 54612,
+      "sha256": "3bce5cbd73992734cc6a8a2f24c095b7e3479408193b4b923771e2ca33682a5b",
+      "sha256Before": "c344671b1a2115687e2fcf94354cad998995bc6532699dab63a06205c1086591",
+      "watermarkedAt": "2026-12-15T08:27:45.392Z"
+    },
+    {
+      "path": "miniprogram/assets/gallery/08-yinshi-3.jpg",
+      "width": 420,
+      "height": 280,
+      "bytes": 26314,
+      "sha256": "0515459c58f56c81849e5f60c2021d2a8fea5c24b1383d53e6d21ae543e9938c",
+      "sha256Before": "bb7c583a9cbabd0bdf49772f5f608b1ba7ab9a8a8a9914a9913757dce72ec8c9",
+      "watermarkedAt": "2026-12-15T08:27:45.408Z"
+    }
+  ]
+}

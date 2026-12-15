@@ -1,0 +1,27 @@
+{
+  "description": "《非遗·迹》数字展馆 —— 微信小程序（随身端）",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".workbuddy"
+      },
+      {
+        "type": "folder",
+        "value": "tools"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": false
+  },
+  "compileType": "miniprogram",
+  "appid": "wx4883eb71064aec1c",
+  "projectname": "heritage-museum-miniprogram",
+  "miniprogramRoot": "./"
+}

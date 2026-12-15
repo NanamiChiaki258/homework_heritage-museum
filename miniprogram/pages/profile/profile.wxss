@@ -1,0 +1,179 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* ---------------- 账号卡 ---------------- */
+.hero {
+  display: flex;
+  align-items: center;
+  margin: 28rpx 28rpx 0;
+  padding: 32rpx 28rpx;
+  background: linear-gradient(150deg, #3b2a1d 0%, #553e2d 52%, #6b4f3a 100%);
+  border-radius: 24rpx;
+  box-shadow: 0 14rpx 34rpx -22rpx rgba(60, 46, 36, 0.6);
+}
+
+.hero__avatar {
+  flex: none;
+  width: 108rpx;
+  height: 108rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  color: #3b2a1d;
+  background: #e8d8bf;
+  border-radius: 50%;
+}
+
+.hero__avatar--guest {
+  color: #e8d8bf;
+  background: rgba(232, 216, 191, 0.18);
+  border: 1rpx solid rgba(232, 216, 191, 0.4);
+}
+
+.hero__info {
+  flex: 1;
+  min-width: 0;
+  margin-left: 24rpx;
+}
+
+.hero__name {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #f7f3ec;
+}
+
+.hero__meta {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.hero__role {
+  padding: 2rpx 14rpx;
+  font-size: 20rpx;
+  color: #f3e7d3;
+  background: rgba(232, 216, 191, 0.16);
+  border: 1rpx solid rgba(232, 216, 191, 0.34);
+  border-radius: 100rpx;
+}
+
+.hero__account {
+  margin-left: 12rpx;
+  font-size: 22rpx;
+  color: rgba(240, 231, 218, 0.66);
+}
+
+.hero__tip {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: rgba(240, 231, 218, 0.72);
+}
+
+.hero__act {
+  flex: none;
+  margin-left: 16rpx;
+  padding: 12rpx 32rpx;
+  font-size: 25rpx;
+  color: #3b2a1d;
+  background: #e8d8bf;
+  border-radius: 100rpx;
+}
+
+/* ---------------- 概览 ---------------- */
+.stats {
+  display: flex;
+  align-items: center;
+  margin: 24rpx 28rpx 0;
+  padding: 28rpx 0;
+  background: #ffffff;
+  border-radius: 22rpx;
+  box-shadow: 0 8rpx 26rpx -20rpx rgba(60, 46, 36, 0.45);
+}
+
+.stats__cell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats__num {
+  font-size: 42rpx;
+  line-height: 1.2;
+  color: #6b4f3a;
+}
+
+.stats__lbl {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: #8b8177;
+}
+
+.stats__rule {
+  width: 1rpx;
+  height: 42rpx;
+  background: #ece2d3;
+}
+
+/* ---------------- 工具分组 ---------------- */
+.group {
+  margin: 24rpx 28rpx 0;
+  padding: 0 26rpx;
+  background: #ffffff;
+  border-radius: 22rpx;
+  box-shadow: 0 8rpx 26rpx -20rpx rgba(60, 46, 36, 0.4);
+}
+
+.group__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 104rpx;
+  padding: 16rpx 0;
+}
+
+.group__k {
+  font-size: 27rpx;
+  color: #241f1b;
+}
+
+.group__v {
+  display: flex;
+  align-items: center;
+}
+
+.group__hint {
+  font-size: 22rpx;
+  color: #a3968a;
+}
+
+.group__more {
+  margin-left: 12rpx;
+  font-size: 24rpx;
+  color: #b3a79b;
+}
+
+/* ---------------- 退出 / 页脚 ---------------- */
+.logout {
+  margin: 32rpx 28rpx 0;
+  height: 88rpx;
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 40rpx 0;
+}
+
+.foot__line {
+  font-size: 20rpx;
+  line-height: 1.9;
+  color: #b3a79b;
+}

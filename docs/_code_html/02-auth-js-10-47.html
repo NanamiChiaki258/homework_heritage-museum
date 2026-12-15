@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">server/src/middleware/auth.js</span><span class="r">第 10–47 行</span></div><div class="code"><div class="row"><div class="no">10</div><div class="tx"><span class="c">/** 签发 token */</span></div></div>
+<div class="row"><div class="no">11</div><div class="tx"><span class="k">function</span> sign(user) {</div></div>
+<div class="row"><div class="no">12</div><div class="tx">  <span class="k">return</span> jwt.sign({ uid: user.id, role: user.role }, SECRET, { expiresIn: EXPIRES_IN });</div></div>
+<div class="row"><div class="no">13</div><div class="tx">}</div></div>
+<div class="row"><div class="no">14</div><div class="tx"> </div></div>
+<div class="row"><div class="no">15</div><div class="tx"><span class="c">/** 解析 token（不强制）：用于详情页判断「是否已收藏」这类可选逻辑 */</span></div></div>
+<div class="row"><div class="no">16</div><div class="tx"><span class="k">function</span> optionalAuth(req, _res, next) {</div></div>
+<div class="row"><div class="no">17</div><div class="tx">  <span class="k">const</span> raw = req.headers.authorization || <span class="s">&#x27;&#x27;</span>;</div></div>
+<div class="row"><div class="no">18</div><div class="tx">  <span class="k">const</span> token = raw.startsWith(<span class="s">&#x27;Bearer &#x27;</span>) ? raw.slice(<span class="n">7</span>) : <span class="s">&#x27;&#x27;</span>;</div></div>
+<div class="row"><div class="no">19</div><div class="tx">  <span class="k">if</span> (token) {</div></div>
+<div class="row"><div class="no">20</div><div class="tx">    <span class="k">try</span> {</div></div>
+<div class="row"><div class="no">21</div><div class="tx">      req.user = jwt.verify(token, SECRET);</div></div>
+<div class="row"><div class="no">22</div><div class="tx">    } <span class="k">catch</span> (_e) {</div></div>
+<div class="row"><div class="no">23</div><div class="tx">      req.user = <span class="k">null</span>;</div></div>
+<div class="row"><div class="no">24</div><div class="tx">    }</div></div>
+<div class="row"><div class="no">25</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">26</div><div class="tx">  next();</div></div>
+<div class="row"><div class="no">27</div><div class="tx">}</div></div>
+<div class="row"><div class="no">28</div><div class="tx"> </div></div>
+<div class="row"><div class="no">29</div><div class="tx"><span class="c">/** 强制登录 */</span></div></div>
+<div class="row"><div class="no">30</div><div class="tx"><span class="k">function</span> requireAuth(req, res, next) {</div></div>
+<div class="row"><div class="no">31</div><div class="tx">  <span class="k">const</span> raw = req.headers.authorization || <span class="s">&#x27;&#x27;</span>;</div></div>
+<div class="row"><div class="no">32</div><div class="tx">  <span class="k">const</span> token = raw.startsWith(<span class="s">&#x27;Bearer &#x27;</span>) ? raw.slice(<span class="n">7</span>) : <span class="s">&#x27;&#x27;</span>;</div></div>
+<div class="row"><div class="no">33</div><div class="tx">  <span class="k">if</span> (!token) <span class="k">return</span> fail(res, CODES.UNAUTHORIZED, <span class="s">&#x27;未登录或登录已过期&#x27;</span>);</div></div>
+<div class="row"><div class="no">34</div><div class="tx">  <span class="k">try</span> {</div></div>
+<div class="row"><div class="no">35</div><div class="tx">    req.user = jwt.verify(token, SECRET);</div></div>
+<div class="row"><div class="no">36</div><div class="tx">    next();</div></div>
+<div class="row"><div class="no">37</div><div class="tx">  } <span class="k">catch</span> (_e) {</div></div>
+<div class="row"><div class="no">38</div><div class="tx">    <span class="k">return</span> fail(res, CODES.UNAUTHORIZED, <span class="s">&#x27;未登录或登录已过期&#x27;</span>);</div></div>
+<div class="row"><div class="no">39</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">40</div><div class="tx">}</div></div>
+<div class="row"><div class="no">41</div><div class="tx"> </div></div>
+<div class="row"><div class="no">42</div><div class="tx"><span class="c">/** 仅管理员（写操作全部挂这个，防越权） */</span></div></div>
+<div class="row"><div class="no">43</div><div class="tx"><span class="k">function</span> requireAdmin(req, res, next) {</div></div>
+<div class="row"><div class="no">44</div><div class="tx">  <span class="k">if</span> (!req.user) <span class="k">return</span> fail(res, CODES.UNAUTHORIZED, <span class="s">&#x27;未登录或登录已过期&#x27;</span>);</div></div>
+<div class="row"><div class="no">45</div><div class="tx">  <span class="k">if</span> (req.user.role !== <span class="s">&#x27;admin&#x27;</span>) <span class="k">return</span> fail(res, CODES.FORBIDDEN, <span class="s">&#x27;仅管理员可执行该操作&#x27;</span>);</div></div>
+<div class="row"><div class="no">46</div><div class="tx">  next();</div></div>
+<div class="row"><div class="no">47</div><div class="tx">}</div></div></div></body></html>

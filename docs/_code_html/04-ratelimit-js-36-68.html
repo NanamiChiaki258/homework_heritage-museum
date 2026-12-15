@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">server/src/middleware/rateLimit.js</span><span class="r">第 36–68 行</span></div><div class="code"><div class="row"><div class="no">36</div><div class="tx">  <span class="k">return</span> <span class="k">function</span> rateLimit(req, res, next) {</div></div>
+<div class="row"><div class="no">37</div><div class="tx">    <span class="k">const</span> key = scope + <span class="s">&#x27;|&#x27;</span> + clientIp(req);</div></div>
+<div class="row"><div class="no">38</div><div class="tx">    <span class="k">const</span> now = Date.now();</div></div>
+<div class="row"><div class="no">39</div><div class="tx"> </div></div>
+<div class="row"><div class="no">40</div><div class="tx">    <span class="k">let</span> bucket = buckets.<span class="k">get</span>(key);</div></div>
+<div class="row"><div class="no">41</div><div class="tx">    <span class="c">// 窗口过期或首次访问 → 重建窗口</span></div></div>
+<div class="row"><div class="no">42</div><div class="tx">    <span class="k">if</span> (!bucket || now &gt;= bucket.resetAt) {</div></div>
+<div class="row"><div class="no">43</div><div class="tx">      bucket = { count: <span class="n">0</span>, resetAt: now + windowMs };</div></div>
+<div class="row"><div class="no">44</div><div class="tx">      buckets.<span class="k">set</span>(key, bucket);</div></div>
+<div class="row"><div class="no">45</div><div class="tx">    }</div></div>
+<div class="row"><div class="no">46</div><div class="tx"> </div></div>
+<div class="row"><div class="no">47</div><div class="tx">    bucket.count += <span class="n">1</span>;</div></div>
+<div class="row"><div class="no">48</div><div class="tx">    <span class="k">const</span> remaining = Math.max(<span class="n">0</span>, max - bucket.count);</div></div>
+<div class="row"><div class="no">49</div><div class="tx">    <span class="k">const</span> retryAfter = Math.max(<span class="n">1</span>, Math.ceil((bucket.resetAt - now) / <span class="n">1000</span>));</div></div>
+<div class="row"><div class="no">50</div><div class="tx"> </div></div>
+<div class="row"><div class="no">51</div><div class="tx">    <span class="c">// 无论是否超限都回写标准限流头，便于前端与压测工具感知配额</span></div></div>
+<div class="row"><div class="no">52</div><div class="tx">    res.setHeader(<span class="s">&#x27;X-RateLimit-Limit&#x27;</span>, String(max));</div></div>
+<div class="row"><div class="no">53</div><div class="tx">    res.setHeader(<span class="s">&#x27;X-RateLimit-Remaining&#x27;</span>, String(remaining));</div></div>
+<div class="row"><div class="no">54</div><div class="tx">    res.setHeader(<span class="s">&#x27;X-RateLimit-Reset&#x27;</span>, String(Math.ceil(bucket.resetAt / <span class="n">1000</span>)));</div></div>
+<div class="row"><div class="no">55</div><div class="tx"> </div></div>
+<div class="row"><div class="no">56</div><div class="tx">    <span class="k">if</span> (bucket.count &gt; max) {</div></div>
+<div class="row"><div class="no">57</div><div class="tx">      res.setHeader(<span class="s">&#x27;Retry-After&#x27;</span>, String(retryAfter));</div></div>
+<div class="row"><div class="no">58</div><div class="tx">      <span class="k">return</span> fail(</div></div>
+<div class="row"><div class="no">59</div><div class="tx">        res,</div></div>
+<div class="row"><div class="no">60</div><div class="tx">        CODES.RATE_LIMIT,</div></div>
+<div class="row"><div class="no">61</div><div class="tx">        message || <span class="s">`请求过于频繁，请 ${retryAfter} 秒后再试`</span>,</div></div>
+<div class="row"><div class="no">62</div><div class="tx">        <span class="n">429</span></div></div>
+<div class="row"><div class="no">63</div><div class="tx">      );</div></div>
+<div class="row"><div class="no">64</div><div class="tx">    }</div></div>
+<div class="row"><div class="no">65</div><div class="tx"> </div></div>
+<div class="row"><div class="no">66</div><div class="tx">    <span class="k">return</span> next();</div></div>
+<div class="row"><div class="no">67</div><div class="tx">  };</div></div>
+<div class="row"><div class="no">68</div><div class="tx">}</div></div></div></body></html>

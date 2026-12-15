@@ -1,0 +1,50 @@
+{
+  "name": "非遗·迹",
+  "appid": "",
+  "description": "本地非遗数字展馆 · 移动端",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "vueVersion": "3",
+  "app-plus": {
+    "usingComponents": true,
+    "nvueStyleCompiler": "uni-app",
+    "compilerVersion": 3,
+    "splashscreen": {
+      "alwaysShowBeforeRender": true,
+      "waiting": true,
+      "autoclose": true,
+      "delay": 0
+    },
+    "modules": {},
+    "distribute": {
+      "android": {
+        "permissions": [
+          "<uses-permission android:name=\"android.permission.INTERNET\"/>"
+        ]
+      },
+      "ios": {},
+      "sdkConfigs": {}
+    }
+  },
+  "quickapp": {},
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "mp-alipay": { "usingComponents": true },
+  "h5": {
+    "title": "非遗·迹",
+    "router": { "mode": "hash", "base": "./" },
+    "devServer": {
+      "port": 8080
+    },
+    "optimization": { "treeShaking": { "enable": false } }
+  },
+  "uniStatistics": { "enable": false }
+}

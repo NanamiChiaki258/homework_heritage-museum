@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "我的",
+  "usingComponents": {
+    "state-view": "/components/state-view/state-view"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

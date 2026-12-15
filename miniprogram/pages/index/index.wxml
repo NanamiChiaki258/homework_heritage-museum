@@ -1,0 +1,99 @@
+<!-- 首页：题头 + 搜索 + 门类快捷入口 + 浏览最多 + 最近更新 -->
+<view class="page">
+  <!-- 题头 -->
+  <view class="hero">
+    <text class="hero__kicker">HERITAGE · DIGITAL ARCHIVE</text>
+    <view class="hero__title serif">非遗·迹</view>
+    <view class="hero__desc">把散落在街巷里的手艺，收进一方屏幕</view>
+
+    <view class="hero__stats">
+      <view class="hero__stat">
+        <text class="hero__num serif">{{stats.items}}</text>
+        <text class="hero__lbl">收录项目</text>
+      </view>
+      <view class="hero__rule"></view>
+      <view class="hero__stat">
+        <text class="hero__num serif">{{stats.cats}}</text>
+        <text class="hero__lbl">门类</text>
+      </view>
+      <text class="hero__badge {{modeCls}}">{{modeText}}</text>
+    </view>
+  </view>
+
+  <!-- 搜索 -->
+  <view class="search">
+    <text class="search__icon">⌕</text>
+    <input
+      class="search__input"
+      value="{{keyword}}"
+      placeholder="搜索项目名称或简介"
+      placeholder-class="search__ph"
+      confirm-type="search"
+      bindinput="onSearchInput"
+      bindconfirm="onSearch"
+    />
+    <text class="search__btn" bindtap="onSearch">搜索</text>
+  </view>
+
+  <!-- 门类快捷入口 -->
+  <scroll-view class="chips" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view class="chips__inner">
+      <view class="chip" bindtap="onAllCategories">全部</view>
+      <view
+        class="chip"
+        wx:for="{{categories}}"
+        wx:key="id"
+        data-cat="{{item.id}}"
+        bindtap="onCategory"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <state-view
+    state="{{state}}"
+    text="{{state === 'loading' ? '正在调取展品档案' : '展馆暂时没有内容'}}"
+    hint="{{state === 'error' ? errMsg : ''}}"
+    bind:retry="onRetry"
+  />
+
+  <block wx:if="{{state === 'ready'}}">
+    <!-- 浏览最多 -->
+    <view class="sec-head">
+      <view class="sec-head__left">
+        <text class="sec-title">浏览最多</text>
+        <text class="sec-sub">MOST VIEWED</text>
+      </view>
+      <text class="sec-more" bindtap="onAllCategories">全部 ›</text>
+    </view>
+
+    <scroll-view class="hscroll" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view class="hscroll__inner">
+        <view class="hcard" wx:for="{{hot}}" wx:key="id">
+          <item-card item="{{item}}" layout="grid" bind:open="onOpenItem" />
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 最近更新 -->
+    <view class="sec-head">
+      <view class="sec-head__left">
+        <text class="sec-title">最近更新</text>
+        <text class="sec-sub">LATEST</text>
+      </view>
+    </view>
+
+    <view class="vlist">
+      <view class="vlist__row" wx:for="{{latest}}" wx:key="id">
+        <item-card item="{{item}}" layout="row" bind:open="onOpenItem" />
+      </view>
+    </view>
+
+    <!-- 数据来源说明，离线时如实标注 -->
+    <view class="foot">
+      <text class="foot__text" wx:if="{{modeText === '在线数据'}}">数据实时取自 Express 接口，与 PC 端同一份内容</text>
+      <text class="foot__text" wx:else>接口不可达，当前展示随包快照，可浏览不可写</text>
+    </view>
+  </block>
+
+  <view class="gap-l"></view>
+</view>

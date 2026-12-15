@@ -1,0 +1,143 @@
+<!-- 项目详情：图集 + 身份信息 + 正文 + 历史沿革 + 短片 + 同门类推荐 + 底部收藏条 -->
+<view class="page">
+  <state-view
+    state="{{state}}"
+    text="{{state === 'loading' ? '正在调取档案' : '档案暂时打不开'}}"
+    hint="{{state === 'error' ? errMsg : ''}}"
+    bind:retry="onRetry"
+  />
+
+  <block wx:if="{{state === 'ready'}}">
+    <!-- 图集：单图时不渲染计数器，避免「1/1」的噪音 -->
+    <view class="hero">
+      <swiper
+        class="hero__swiper"
+        circular="{{gallery.length > 1}}"
+        duration="320"
+        bindchange="onGalleryChange"
+      >
+        <swiper-item wx:for="{{gallery}}" wx:key="src">
+          <image
+            class="hero__img"
+            src="{{item.src}}"
+            mode="aspectFill"
+            data-index="{{index}}"
+            binderror="onGalleryError"
+            bindtap="onPreview"
+          />
+        </swiper-item>
+      </swiper>
+
+      <view class="hero__cap" wx:if="{{gallery[galleryIndex].caption}}">
+        <text class="hero__cap-text">{{gallery[galleryIndex].caption}}</text>
+        <text class="hero__cap-idx" wx:if="{{gallery.length > 1}}">{{galleryIndex + 1}} / {{gallery.length}}</text>
+      </view>
+    </view>
+
+    <!-- 题头：名称 + 级别 + 关键身份信息 -->
+    <view class="head">
+      <view class="head__top">
+        <text class="head__title serif">{{item.title}}</text>
+        <text class="{{item.levelClass}}" wx:if="{{item.level}}">{{item.level}}</text>
+      </view>
+      <text class="head__sum" wx:if="{{item.summary}}">{{item.summary}}</text>
+
+      <view class="facts">
+        <view class="fact">
+          <text class="fact__k">门类</text>
+          <text class="fact__v">{{item.cat || '—'}}</text>
+        </view>
+        <view class="fact">
+          <text class="fact__k">流布地区</text>
+          <text class="fact__v">{{item.region || '—'}}</text>
+        </view>
+        <view class="fact">
+          <text class="fact__k">传承人</text>
+          <text class="fact__v">{{item.inheritor || '—'}}</text>
+        </view>
+        <view class="fact">
+          <text class="fact__k">入选年份</text>
+          <text class="fact__v">{{item.year || '—'}}</text>
+        </view>
+      </view>
+
+      <view class="head__foot">
+        <text class="head__stat">{{views}} 次浏览</text>
+        <text class="head__dot">·</text>
+        <text class="head__stat">{{favs}} 人收藏</text>
+        <text class="head__date">更新于 {{item.date}}</text>
+        <text class="{{modeCls}} head__mode">{{modeText}}</text>
+      </view>
+    </view>
+
+    <!-- 正文 -->
+    <view class="block" wx:if="{{paragraphs.length}}">
+      <view class="block__head">
+        <text class="sec-title">项目概述</text>
+        <text class="sec-sub">OVERVIEW</text>
+      </view>
+      <view class="prose">
+        <text class="prose__p" wx:for="{{paragraphs}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 历史沿革 -->
+    <view class="block" wx:if="{{timeline.length}}">
+      <view class="block__head">
+        <text class="sec-title">历史沿革</text>
+        <text class="sec-sub">TIMELINE</text>
+      </view>
+      <view class="tl">
+        <view class="tl__row" wx:for="{{timeline}}" wx:key="yearLabel">
+          <view class="tl__axis">
+            <view class="tl__dot"></view>
+            <view class="tl__line" wx:if="{{index !== timeline.length - 1}}"></view>
+          </view>
+          <view class="tl__body">
+            <text class="tl__year serif">{{item.yearLabel}}</text>
+            <text class="tl__title">{{item.title}}</text>
+            <text class="tl__desc" wx:if="{{item.description}}">{{item.description}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 讲解短片：离线快照不含视频文件，只在线模式且后端给地址时出现 -->
+    <view class="block" wx:if="{{showVideo}}">
+      <view class="block__head">
+        <text class="sec-title">讲解短片</text>
+        <text class="sec-sub">VIDEO</text>
+      </view>
+      <video class="video" src="{{videoSrc}}" object-fit="cover" show-center-play-btn controls />
+    </view>
+
+    <!-- 同门类推荐 -->
+    <view class="block" wx:if="{{related.length}}">
+      <view class="block__head">
+        <text class="sec-title">同门类项目</text>
+        <text class="sec-sub">MORE</text>
+      </view>
+      <view class="rel">
+        <view class="rel__row" wx:for="{{related}}" wx:key="id">
+          <item-card item="{{item}}" layout="row" bind:open="onOpenRelated" />
+        </view>
+      </view>
+    </view>
+
+    <view class="tail">
+      <text class="tail__text" wx:if="{{modeText === '在线数据'}}">数据取自 GET /api/items/{{item.id}}，浏览数实时累加</text>
+      <text class="tail__text" wx:else>离线示例：内容来自随包快照，收藏只存在本机</text>
+    </view>
+
+    <view class="bar-space"></view>
+  </block>
+
+  <!-- 底部常驻操作条：收藏 / 回项目库 -->
+  <view class="actionbar" wx:if="{{state === 'ready'}}">
+    <button class="btn btn--ghost actionbar__fav" bindtap="onToggleFav" disabled="{{favBusy}}">
+      <text class="actionbar__star {{favorited ? 'actionbar__star--on' : ''}}">{{favorited ? '★' : '☆'}}</text>
+      <text>{{favorited ? '已收藏' : '收藏'}}</text>
+    </button>
+    <button class="btn actionbar__go" bindtap="onBackToList">再看项目库</button>
+  </view>
+</view>

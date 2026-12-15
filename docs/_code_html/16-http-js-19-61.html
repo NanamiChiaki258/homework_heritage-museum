@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">shared/http.js</span><span class="r">第 19–61 行</span></div><div class="code"><div class="row"><div class="no">19</div><div class="tx"><span class="k">export</span> <span class="k">function</span> createHttp(</div></div>
+<div class="row"><div class="no">20</div><div class="tx">  axios,</div></div>
+<div class="row"><div class="no">21</div><div class="tx">  {</div></div>
+<div class="row"><div class="no">22</div><div class="tx">    baseURL = <span class="s">&#x27;/api&#x27;</span>,</div></div>
+<div class="row"><div class="no">23</div><div class="tx">    timeout = <span class="n">10000</span>,</div></div>
+<div class="row"><div class="no">24</div><div class="tx">    tokenKey = TOKEN_KEY,</div></div>
+<div class="row"><div class="no">25</div><div class="tx">    userKey = USER_KEY,</div></div>
+<div class="row"><div class="no">26</div><div class="tx">    onError,</div></div>
+<div class="row"><div class="no">27</div><div class="tx">    onUnauthorized</div></div>
+<div class="row"><div class="no">28</div><div class="tx">  } = {}</div></div>
+<div class="row"><div class="no">29</div><div class="tx">) {</div></div>
+<div class="row"><div class="no">30</div><div class="tx">  <span class="k">const</span> http = axios.create({ baseURL, timeout });</div></div>
+<div class="row"><div class="no">31</div><div class="tx"> </div></div>
+<div class="row"><div class="no">32</div><div class="tx">  http.interceptors.request.use((config) =&gt; {</div></div>
+<div class="row"><div class="no">33</div><div class="tx">    <span class="k">const</span> token = localStorage.getItem(tokenKey);</div></div>
+<div class="row"><div class="no">34</div><div class="tx">    <span class="k">if</span> (token) config.headers.Authorization = <span class="s">`Bearer ${token}`</span>;</div></div>
+<div class="row"><div class="no">35</div><div class="tx">    <span class="k">return</span> config;</div></div>
+<div class="row"><div class="no">36</div><div class="tx">  });</div></div>
+<div class="row"><div class="no">37</div><div class="tx"> </div></div>
+<div class="row"><div class="no">38</div><div class="tx">  http.interceptors.response.use(</div></div>
+<div class="row"><div class="no">39</div><div class="tx">    (res) =&gt; {</div></div>
+<div class="row"><div class="no">40</div><div class="tx">      <span class="k">const</span> body = res.data || {};</div></div>
+<div class="row"><div class="no">41</div><div class="tx">      <span class="k">if</span> (body.code === <span class="n">0</span>) <span class="k">return</span> body.data;</div></div>
+<div class="row"><div class="no">42</div><div class="tx"> </div></div>
+<div class="row"><div class="no">43</div><div class="tx">      <span class="k">if</span> (body.code === <span class="n">1002</span>) {</div></div>
+<div class="row"><div class="no">44</div><div class="tx">        localStorage.removeItem(tokenKey);</div></div>
+<div class="row"><div class="no">45</div><div class="tx">        localStorage.removeItem(userKey);</div></div>
+<div class="row"><div class="no">46</div><div class="tx">        <span class="k">if</span> (onUnauthorized) onUnauthorized();</div></div>
+<div class="row"><div class="no">47</div><div class="tx">      }</div></div>
+<div class="row"><div class="no">48</div><div class="tx">      <span class="k">const</span> msg = body.message || <span class="s">&#x27;请求失败&#x27;</span>;</div></div>
+<div class="row"><div class="no">49</div><div class="tx">      <span class="k">if</span> (onError) onError(msg, body.code);</div></div>
+<div class="row"><div class="no">50</div><div class="tx">      <span class="k">return</span> Promise.reject(<span class="k">new</span> Error(msg));</div></div>
+<div class="row"><div class="no">51</div><div class="tx">    },</div></div>
+<div class="row"><div class="no">52</div><div class="tx">    (err) =&gt; {</div></div>
+<div class="row"><div class="no">53</div><div class="tx">      <span class="k">const</span> msg =</div></div>
+<div class="row"><div class="no">54</div><div class="tx">        (err.response &amp;&amp; err.response.data &amp;&amp; err.response.data.message) ||</div></div>
+<div class="row"><div class="no">55</div><div class="tx">        <span class="s">&#x27;网络异常，请确认后端服务已启动&#x27;</span>;</div></div>
+<div class="row"><div class="no">56</div><div class="tx">      <span class="k">if</span> (onError) onError(msg, err.response &amp;&amp; err.response.status);</div></div>
+<div class="row"><div class="no">57</div><div class="tx">      <span class="k">return</span> Promise.reject(err);</div></div>
+<div class="row"><div class="no">58</div><div class="tx">    }</div></div>
+<div class="row"><div class="no">59</div><div class="tx">  );</div></div>
+<div class="row"><div class="no">60</div><div class="tx"> </div></div>
+<div class="row"><div class="no">61</div><div class="tx">  <span class="k">return</span> http;</div></div></div></body></html>

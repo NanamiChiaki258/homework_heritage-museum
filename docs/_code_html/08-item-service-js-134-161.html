@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">server/src/services/item.service.js</span><span class="r">第 134–161 行</span></div><div class="code"><div class="row"><div class="no">134</div><div class="tx">    region: optionalStr(body.region, <span class="s">&#x27;流布地区&#x27;</span>, <span class="n">100</span>),</div></div>
+<div class="row"><div class="no">135</div><div class="tx">    heritageLevel: optionalStr(body.heritageLevel, <span class="s">&#x27;保护级别&#x27;</span>, <span class="n">20</span>),</div></div>
+<div class="row"><div class="no">136</div><div class="tx">    inheritor: optionalStr(body.inheritor, <span class="s">&#x27;传承人&#x27;</span>, <span class="n">100</span>),</div></div>
+<div class="row"><div class="no">137</div><div class="tx">    year: optionalStr(body.year, <span class="s">&#x27;入选年份&#x27;</span>, <span class="n">20</span>),</div></div>
+<div class="row"><div class="no">138</div><div class="tx">    status: oneOf(body.status, STATUS, <span class="s">&#x27;status&#x27;</span>, <span class="n">0</span>),</div></div>
+<div class="row"><div class="no">139</div><div class="tx">    images,</div></div>
+<div class="row"><div class="no">140</div><div class="tx">    timeline</div></div>
+<div class="row"><div class="no">141</div><div class="tx">  };</div></div>
+<div class="row"><div class="no">142</div><div class="tx">}</div></div>
+<div class="row"><div class="no">143</div><div class="tx"> </div></div>
+<div class="row"><div class="no">144</div><div class="tx"><span class="c">/** 新建（事务：主表 + 图集 + 时间轴一次成功或全部回滚） */</span></div></div>
+<div class="row"><div class="no">145</div><div class="tx"><span class="k">function</span> create(body) {</div></div>
+<div class="row"><div class="no">146</div><div class="tx">  <span class="k">const</span> p = normalizePayload(body);</div></div>
+<div class="row"><div class="no">147</div><div class="tx">  <span class="k">const</span> tx = db.transaction(() =&gt; {</div></div>
+<div class="row"><div class="no">148</div><div class="tx">    <span class="k">const</span> info = db</div></div>
+<div class="row"><div class="no">149</div><div class="tx">      .prepare(</div></div>
+<div class="row"><div class="no">150</div><div class="tx">        `INSERT INTO items (title, category_id, summary, cover_url, video_url, content, region,</div></div>
+<div class="row"><div class="no">151</div><div class="tx">                            heritage_level, inheritor, year, status)</div></div>
+<div class="row"><div class="no">152</div><div class="tx">         VALUES (@title, @categoryId, @summary, @coverUrl, @videoUrl, @content, @region,</div></div>
+<div class="row"><div class="no">153</div><div class="tx">                 @heritageLevel, @inheritor, @year, @status)`</div></div>
+<div class="row"><div class="no">154</div><div class="tx">      )</div></div>
+<div class="row"><div class="no">155</div><div class="tx">      .run(p);</div></div>
+<div class="row"><div class="no">156</div><div class="tx">    <span class="k">const</span> id = Number(info.lastInsertRowid);</div></div>
+<div class="row"><div class="no">157</div><div class="tx">    insertChildren(id, p);</div></div>
+<div class="row"><div class="no">158</div><div class="tx">    <span class="k">return</span> id;</div></div>
+<div class="row"><div class="no">159</div><div class="tx">  });</div></div>
+<div class="row"><div class="no">160</div><div class="tx">  <span class="k">return</span> detail(tx(), { countView: <span class="k">false</span> });</div></div>
+<div class="row"><div class="no">161</div><div class="tx">}</div></div></div></body></html>

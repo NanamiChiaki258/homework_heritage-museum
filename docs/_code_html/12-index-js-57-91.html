@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">server/src/controllers/index.js</span><span class="r">第 57–91 行</span></div><div class="code"><div class="row"><div class="no">57</div><div class="tx"><span class="k">const</span> path = <span class="k">require</span>(<span class="s">&#x27;path&#x27;</span>);</div></div>
+<div class="row"><div class="no">58</div><div class="tx"><span class="k">const</span> crypto = <span class="k">require</span>(<span class="s">&#x27;crypto&#x27;</span>);</div></div>
+<div class="row"><div class="no">59</div><div class="tx"><span class="k">const</span> multer = <span class="k">require</span>(<span class="s">&#x27;multer&#x27;</span>);</div></div>
+<div class="row"><div class="no">60</div><div class="tx"> </div></div>
+<div class="row"><div class="no">61</div><div class="tx"><span class="k">const</span> UPLOAD_DIR = path.join(__dirname, <span class="s">&#x27;..&#x27;</span>, <span class="s">&#x27;..&#x27;</span>, <span class="s">&#x27;uploads&#x27;</span>);</div></div>
+<div class="row"><div class="no">62</div><div class="tx"><span class="k">const</span> ALLOWED = <span class="k">new</span> Set([<span class="s">&#x27;image/jpeg&#x27;</span>, <span class="s">&#x27;image/png&#x27;</span>, <span class="s">&#x27;image/webp&#x27;</span>, <span class="s">&#x27;image/gif&#x27;</span>]);</div></div>
+<div class="row"><div class="no">63</div><div class="tx"> </div></div>
+<div class="row"><div class="no">64</div><div class="tx"><span class="k">const</span> storage = multer.diskStorage({</div></div>
+<div class="row"><div class="no">65</div><div class="tx">  destination: (_req, _file, cb) =&gt; cb(<span class="k">null</span>, UPLOAD_DIR),</div></div>
+<div class="row"><div class="no">66</div><div class="tx">  filename: (_req, file, cb) =&gt; {</div></div>
+<div class="row"><div class="no">67</div><div class="tx">    <span class="k">const</span> ext = (path.extname(file.originalname) || <span class="s">&#x27;.png&#x27;</span>).toLowerCase();</div></div>
+<div class="row"><div class="no">68</div><div class="tx">    cb(<span class="k">null</span>, <span class="s">`${Date.now()}-${crypto.randomBytes(6).toString(&#x27;hex&#x27;)}${ext}`</span>);</div></div>
+<div class="row"><div class="no">69</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">70</div><div class="tx">});</div></div>
+<div class="row"><div class="no">71</div><div class="tx"> </div></div>
+<div class="row"><div class="no">72</div><div class="tx"><span class="k">const</span> uploader = multer({</div></div>
+<div class="row"><div class="no">73</div><div class="tx">  storage,</div></div>
+<div class="row"><div class="no">74</div><div class="tx">  limits: { fileSize: <span class="n">5</span> * <span class="n">1024</span> * <span class="n">1024</span> }, <span class="c">// 5MB</span></div></div>
+<div class="row"><div class="no">75</div><div class="tx">  fileFilter: (_req, file, cb) =&gt; {</div></div>
+<div class="row"><div class="no">76</div><div class="tx">    <span class="k">if</span> (!ALLOWED.has(file.mimetype)) {</div></div>
+<div class="row"><div class="no">77</div><div class="tx">      <span class="k">return</span> cb(<span class="k">new</span> BizError(CODES.BAD_FILE, <span class="s">&#x27;仅支持 JPG / PNG / WebP / GIF 图片&#x27;</span>));</div></div>
+<div class="row"><div class="no">78</div><div class="tx">    }</div></div>
+<div class="row"><div class="no">79</div><div class="tx">    cb(<span class="k">null</span>, <span class="k">true</span>);</div></div>
+<div class="row"><div class="no">80</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">81</div><div class="tx">}).single(<span class="s">&#x27;file&#x27;</span>);</div></div>
+<div class="row"><div class="no">82</div><div class="tx"> </div></div>
+<div class="row"><div class="no">83</div><div class="tx"><span class="k">const</span> uploadCtrl = {</div></div>
+<div class="row"><div class="no">84</div><div class="tx">  image: (req, res, next) =&gt; {</div></div>
+<div class="row"><div class="no">85</div><div class="tx">    uploader(req, res, (err) =&gt; {</div></div>
+<div class="row"><div class="no">86</div><div class="tx">      <span class="k">if</span> (err) <span class="k">return</span> next(err);</div></div>
+<div class="row"><div class="no">87</div><div class="tx">      <span class="k">if</span> (!req.file) <span class="k">return</span> next(<span class="k">new</span> BizError(CODES.PARAM, <span class="s">&#x27;请选择要上传的图片&#x27;</span>));</div></div>
+<div class="row"><div class="no">88</div><div class="tx">      ok(res, { url: <span class="s">`/uploads/${req.file.filename}`</span>, size: req.file.size }, <span class="s">&#x27;上传成功&#x27;</span>);</div></div>
+<div class="row"><div class="no">89</div><div class="tx">    });</div></div>
+<div class="row"><div class="no">90</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">91</div><div class="tx">};</div></div></div></body></html>

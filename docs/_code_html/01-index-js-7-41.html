@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">server/src/routes/index.js</span><span class="r">第 7–41 行</span></div><div class="code"><div class="row"><div class="no">7</div><div class="tx"><span class="k">const</span> express = <span class="k">require</span>(<span class="s">&#x27;express&#x27;</span>);</div></div>
+<div class="row"><div class="no">8</div><div class="tx"><span class="k">const</span> { optionalAuth, requireAuth, requireAdmin } = <span class="k">require</span>(<span class="s">&#x27;../middleware/auth&#x27;</span>);</div></div>
+<div class="row"><div class="no">9</div><div class="tx"><span class="k">const</span> c = <span class="k">require</span>(<span class="s">&#x27;../controllers&#x27;</span>);</div></div>
+<div class="row"><div class="no">10</div><div class="tx"> </div></div>
+<div class="row"><div class="no">11</div><div class="tx"><span class="k">const</span> router = express.Router();</div></div>
+<div class="row"><div class="no">12</div><div class="tx"> </div></div>
+<div class="row"><div class="no">13</div><div class="tx"><span class="c">// 认证</span></div></div>
+<div class="row"><div class="no">14</div><div class="tx">router.post(<span class="s">&#x27;/auth/login&#x27;</span>, c.authCtrl.login);</div></div>
+<div class="row"><div class="no">15</div><div class="tx">router.<span class="k">get</span>(<span class="s">&#x27;/auth/profile&#x27;</span>, requireAuth, c.authCtrl.profile);</div></div>
+<div class="row"><div class="no">16</div><div class="tx"> </div></div>
+<div class="row"><div class="no">17</div><div class="tx"><span class="c">// 分类</span></div></div>
+<div class="row"><div class="no">18</div><div class="tx">router.<span class="k">get</span>(<span class="s">&#x27;/categories&#x27;</span>, optionalAuth, c.categoryCtrl.list);</div></div>
+<div class="row"><div class="no">19</div><div class="tx">router.post(<span class="s">&#x27;/categories&#x27;</span>, requireAuth, requireAdmin, c.categoryCtrl.create);</div></div>
+<div class="row"><div class="no">20</div><div class="tx">router.put(<span class="s">&#x27;/categories/:id&#x27;</span>, requireAuth, requireAdmin, c.categoryCtrl.update);</div></div>
+<div class="row"><div class="no">21</div><div class="tx">router.<span class="k">delete</span>(<span class="s">&#x27;/categories/:id&#x27;</span>, requireAuth, requireAdmin, c.categoryCtrl.remove);</div></div>
+<div class="row"><div class="no">22</div><div class="tx"> </div></div>
+<div class="row"><div class="no">23</div><div class="tx"><span class="c">// 非遗项目</span></div></div>
+<div class="row"><div class="no">24</div><div class="tx">router.<span class="k">get</span>(<span class="s">&#x27;/items&#x27;</span>, optionalAuth, c.itemCtrl.list);</div></div>
+<div class="row"><div class="no">25</div><div class="tx">router.<span class="k">get</span>(<span class="s">&#x27;/items/:id&#x27;</span>, optionalAuth, c.itemCtrl.detail);</div></div>
+<div class="row"><div class="no">26</div><div class="tx">router.post(<span class="s">&#x27;/items&#x27;</span>, requireAuth, requireAdmin, c.itemCtrl.create);</div></div>
+<div class="row"><div class="no">27</div><div class="tx">router.put(<span class="s">&#x27;/items/:id&#x27;</span>, requireAuth, requireAdmin, c.itemCtrl.update);</div></div>
+<div class="row"><div class="no">28</div><div class="tx">router.patch(<span class="s">&#x27;/items/:id/status&#x27;</span>, requireAuth, requireAdmin, c.itemCtrl.changeStatus);</div></div>
+<div class="row"><div class="no">29</div><div class="tx">router.<span class="k">delete</span>(<span class="s">&#x27;/items/:id&#x27;</span>, requireAuth, requireAdmin, c.itemCtrl.remove);</div></div>
+<div class="row"><div class="no">30</div><div class="tx"> </div></div>
+<div class="row"><div class="no">31</div><div class="tx"><span class="c">// 收藏</span></div></div>
+<div class="row"><div class="no">32</div><div class="tx">router.post(<span class="s">&#x27;/favorites/toggle&#x27;</span>, requireAuth, c.favoriteCtrl.toggle);</div></div>
+<div class="row"><div class="no">33</div><div class="tx">router.<span class="k">get</span>(<span class="s">&#x27;/favorites/mine&#x27;</span>, requireAuth, c.favoriteCtrl.mine);</div></div>
+<div class="row"><div class="no">34</div><div class="tx"> </div></div>
+<div class="row"><div class="no">35</div><div class="tx"><span class="c">// 统计</span></div></div>
+<div class="row"><div class="no">36</div><div class="tx">router.<span class="k">get</span>(<span class="s">&#x27;/stats/overview&#x27;</span>, requireAuth, requireAdmin, c.statsCtrl.overview);</div></div>
+<div class="row"><div class="no">37</div><div class="tx"> </div></div>
+<div class="row"><div class="no">38</div><div class="tx"><span class="c">// 上传</span></div></div>
+<div class="row"><div class="no">39</div><div class="tx">router.post(<span class="s">&#x27;/upload/image&#x27;</span>, requireAuth, requireAdmin, c.uploadCtrl.image);</div></div>
+<div class="row"><div class="no">40</div><div class="tx"> </div></div>
+<div class="row"><div class="no">41</div><div class="tx"><span class="k">module</span>.<span class="k">exports</span> = router;</div></div></div></body></html>

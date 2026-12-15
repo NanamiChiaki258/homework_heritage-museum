@@ -1,0 +1,99 @@
+<!-- 我的：账号卡 + 三项概览 + 工具入口 -->
+<view class="page">
+  <!-- 账号卡 -->
+  <view class="hero">
+    <view class="hero__avatar serif" wx:if="{{loggedIn}}">{{user.initial}}</view>
+    <view class="hero__avatar hero__avatar--guest serif" wx:else>?</view>
+
+    <view class="hero__info">
+      <block wx:if="{{loggedIn}}">
+        <text class="hero__name">{{user.nickname}}</text>
+        <view class="hero__meta">
+          <text class="hero__role">{{user.role}}</text>
+          <text class="hero__account">@{{user.username}}</text>
+        </view>
+      </block>
+      <block wx:else>
+        <text class="hero__name">未登录</text>
+        <text class="hero__tip">登录后可收藏项目，与 PC 端同一账号</text>
+      </block>
+    </view>
+
+    <text class="hero__act" wx:if="{{!loggedIn}}" bindtap="onGoLogin">登录</text>
+  </view>
+
+  <!-- 概览 -->
+  <view class="stats">
+    <view class="stats__cell" bindtap="onGoFavorites">
+      <text class="stats__num serif">{{favCount}}</text>
+      <text class="stats__lbl">我的收藏</text>
+    </view>
+    <view class="stats__rule"></view>
+    <view class="stats__cell" bindtap="onGoItems">
+      <text class="stats__num serif">{{itemCount}}</text>
+      <text class="stats__lbl">收录项目</text>
+    </view>
+    <view class="stats__rule"></view>
+    <view class="stats__cell" bindtap="onGoItems">
+      <text class="stats__num serif">{{catCount}}</text>
+      <text class="stats__lbl">门类</text>
+    </view>
+  </view>
+
+  <state-view
+    wx:if="{{state === 'error'}}"
+    state="error"
+    text="概览数据读取失败"
+    hint="{{errMsg}}"
+    bind:retry="onReprobe"
+  />
+
+  <!-- 工具入口 -->
+  <view class="group">
+    <view class="group__row" bindtap="onReprobe">
+      <text class="group__k">数据源</text>
+      <view class="group__v">
+        <text class="{{modeCls}}">{{modeText}}</text>
+        <text class="group__more">{{probing ? '检测中…' : '重新检测 ›'}}</text>
+      </view>
+    </view>
+
+    <view class="hairline"></view>
+
+    <view class="group__row" bindtap="onGoFavorites">
+      <text class="group__k">我的收藏</text>
+      <view class="group__v">
+        <text class="group__hint" wx:if="{{!loggedIn && modeText === '在线数据'}}">需登录</text>
+        <text class="group__hint" wx:elif="{{modeText === '离线示例'}}">仅本机</text>
+        <text class="group__more">›</text>
+      </view>
+    </view>
+
+    <block wx:if="{{modeText === '离线示例'}}">
+      <view class="hairline"></view>
+      <view class="group__row" bindtap="onClearLocal">
+        <text class="group__k">清空本机收藏</text>
+        <text class="group__more">›</text>
+      </view>
+    </block>
+
+    <view class="hairline"></view>
+
+    <view class="group__row" bindtap="onAbout">
+      <text class="group__k">关于本项目</text>
+      <view class="group__v">
+        <text class="group__hint">v{{version}}</text>
+        <text class="group__more">›</text>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn btn--ghost logout" wx:if="{{loggedIn}}" bindtap="onLogout">退出登录</button>
+
+  <view class="foot">
+    <text class="foot__line">《非遗·迹》数字展馆 · 随身端</text>
+    <text class="foot__line">Express + SQLite 接口 · 与 PC 管理端、门户同源</text>
+  </view>
+
+  <view class="gap-l"></view>
+</view>

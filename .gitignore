@@ -1,0 +1,30 @@
+# 依赖与构建产物
+node_modules/
+dist/
+unpackage/
+
+# 数据库运行文件（DDL 与种子在 server/sql/，数据库不提交）
+data/*.db
+data/*.db-shm
+data/*.db-wal
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+
+# 临时目录与备份
+.tmp-mp/
+.tmp-video/
+.tmp-wm/
+docs/_pdfcheck/
+
+# 原始生成素材不进提交包（交付用压缩版在 server/uploads/covers 与 gallery）
+server/uploads/_raw/
+
+# 中间产物与较大的演示视频（视频单独交付）
+docs/html/
+docs/*.mp4
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db

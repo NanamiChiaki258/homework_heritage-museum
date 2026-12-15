@@ -1,0 +1,54 @@
+<!-- 我的收藏：账号级收藏列表，未登录给登录引导，空态给去项目库的出口 -->
+<view class="page">
+  <state-view
+    wx:if="{{state === 'loading' || state === 'error'}}"
+    state="{{state}}"
+    text="{{state === 'loading' ? '正在读取收藏夹' : '收藏夹读取失败'}}"
+    hint="{{state === 'error' ? errMsg : ''}}"
+    bind:retry="onRetry"
+  />
+
+  <block wx:elif="{{state === 'ready'}}">
+    <view class="head">
+      <view class="head__left">
+        <text class="head__num serif">{{count}}</text>
+        <text class="head__lbl">个项目已收藏</text>
+      </view>
+      <text class="{{modeCls}}">{{modeText}}</text>
+    </view>
+
+    <view class="list">
+      <view class="list__row" wx:for="{{list}}" wx:key="id">
+        <item-card
+          item="{{item}}"
+          layout="row"
+          action-text="取消"
+          bind:open="onOpenItem"
+          bind:action="onCancel"
+        />
+      </view>
+    </view>
+
+    <view class="tip">
+      <text class="tip__text" wx:if="{{modeText === '在线数据'}}">收藏与 PC 管理端、门户共用同一份账号数据，换端登录也能看到</text>
+      <text class="tip__text" wx:else>离线示例：收藏只存在本机 storage，恢复在线后以服务器数据为准</text>
+    </view>
+  </block>
+
+  <!-- 在线未登录：说明为什么是空的，并给唯一动作 -->
+  <view class="guest" wx:elif="{{!loggedIn}}">
+    <view class="guest__mark serif">藏</view>
+    <text class="guest__title">登录后查看你的收藏</text>
+    <text class="guest__hint">收藏按账号保存，与 PC 管理端、门户通用一个账号体系</text>
+    <button class="btn guest__btn" bindtap="onGoLogin">去登录</button>
+    <text class="guest__link" bindtap="onBrowse">先随便逛逛 ›</text>
+  </view>
+
+  <!-- 已登录但没有收藏 -->
+  <view class="empty" wx:else>
+    <view class="empty__mark serif">空</view>
+    <text class="empty__title">还没有收藏的项目</text>
+    <text class="empty__hint">在项目详情页点「☆ 收藏」，就会出现在这里</text>
+    <button class="btn btn--ghost empty__btn" bindtap="onBrowse">去项目库看看</button>
+  </view>
+</view>

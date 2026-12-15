@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">server/src/utils/response.js</span><span class="r">第 13–41 行</span></div><div class="code"><div class="row"><div class="no">13</div><div class="tx"> */</div></div>
+<div class="row"><div class="no">14</div><div class="tx"><span class="k">const</span> CODES = {</div></div>
+<div class="row"><div class="no">15</div><div class="tx">  OK: <span class="n">0</span>,</div></div>
+<div class="row"><div class="no">16</div><div class="tx">  PARAM: <span class="n">1001</span>,</div></div>
+<div class="row"><div class="no">17</div><div class="tx">  UNAUTHORIZED: <span class="n">1002</span>,</div></div>
+<div class="row"><div class="no">18</div><div class="tx">  FORBIDDEN: <span class="n">1003</span>,</div></div>
+<div class="row"><div class="no">19</div><div class="tx">  NOT_FOUND: <span class="n">1004</span>,</div></div>
+<div class="row"><div class="no">20</div><div class="tx">  BAD_CREDENTIALS: <span class="n">1005</span>,</div></div>
+<div class="row"><div class="no">21</div><div class="tx">  BAD_FILE: <span class="n">1006</span>,</div></div>
+<div class="row"><div class="no">22</div><div class="tx">  RATE_LIMIT: <span class="n">1007</span>,</div></div>
+<div class="row"><div class="no">23</div><div class="tx">  SERVER: <span class="n">5000</span></div></div>
+<div class="row"><div class="no">24</div><div class="tx">};</div></div>
+<div class="row"><div class="no">25</div><div class="tx"> </div></div>
+<div class="row"><div class="no">26</div><div class="tx"><span class="k">function</span> ok(res, data = <span class="k">null</span>, message = <span class="s">&#x27;ok&#x27;</span>) {</div></div>
+<div class="row"><div class="no">27</div><div class="tx">  <span class="k">return</span> res.json({ code: CODES.OK, message, data });</div></div>
+<div class="row"><div class="no">28</div><div class="tx">}</div></div>
+<div class="row"><div class="no">29</div><div class="tx"> </div></div>
+<div class="row"><div class="no">30</div><div class="tx"><span class="k">function</span> fail(res, code, message, httpStatus = <span class="n">200</span>) {</div></div>
+<div class="row"><div class="no">31</div><div class="tx">  <span class="k">return</span> res.status(httpStatus).json({ code, message, data: <span class="k">null</span> });</div></div>
+<div class="row"><div class="no">32</div><div class="tx">}</div></div>
+<div class="row"><div class="no">33</div><div class="tx"> </div></div>
+<div class="row"><div class="no">34</div><div class="tx"><span class="c">/** 业务异常：在 service 层 throw，由全局错误中间件翻译成响应 */</span></div></div>
+<div class="row"><div class="no">35</div><div class="tx"><span class="k">class</span> BizError <span class="k">extends</span> Error {</div></div>
+<div class="row"><div class="no">36</div><div class="tx">  constructor(code, message, httpStatus = <span class="n">200</span>) {</div></div>
+<div class="row"><div class="no">37</div><div class="tx">    <span class="k">super</span>(message);</div></div>
+<div class="row"><div class="no">38</div><div class="tx">    <span class="k">this</span>.code = code;</div></div>
+<div class="row"><div class="no">39</div><div class="tx">    <span class="k">this</span>.httpStatus = httpStatus;</div></div>
+<div class="row"><div class="no">40</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">41</div><div class="tx">}</div></div></div></body></html>

@@ -1,0 +1,32 @@
+<!-- 项目卡片：grid（首页横向/项目库双列）与 row（收藏列表）两种版式 -->
+<view class="ic ic--{{layout}}" hover-class="ic--hover" hover-stay-time="60" bindtap="onTap">
+  <view class="ic__media">
+    <image
+      class="ic__img"
+      src="{{src}}"
+      mode="aspectFill"
+      lazy-load
+      binderror="onImgError"
+    />
+    <view class="ic__lv" wx:if="{{item.level}}">
+      <text class="{{item.levelClass}}">{{item.level}}</text>
+    </view>
+  </view>
+
+  <view class="ic__body">
+    <view class="ic__title">{{item.title}}</view>
+    <view class="ic__sum">{{item.summary}}</view>
+
+    <view class="ic__meta">
+      <text class="ic__cat">{{item.cat}}</text>
+      <text class="ic__sep">·</text>
+      <text class="ic__region">{{item.region}}</text>
+    </view>
+
+    <view class="ic__foot">
+      <text class="ic__stat">{{item.views}} 浏览</text>
+      <text class="ic__stat">{{item.favs}} 收藏</text>
+      <text class="ic__action" wx:if="{{actionText}}" catchtap="onAction">{{actionText}}</text>
+    </view>
+  </view>
+</view>

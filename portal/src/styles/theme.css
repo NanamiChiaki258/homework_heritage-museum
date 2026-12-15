@@ -1,0 +1,250 @@
+/* =============================================================
+   《非遗·迹》PC 门户 —— 设计令牌与基础样式
+   与 PC 管理端共用同一套品牌色（--brand / --brand-soft / --ink），
+   Element Plus 的主色也指向 --brand，保证两端观感一致。
+   ============================================================= */
+
+:root {
+  --brand: #6b4f3a;
+  --brand-deep: #3b2a1d;
+  --brand-soft: #f6f1ea;
+  --gold: #b08954;
+  --gold-soft: #e8d8bf;
+
+  --paper: #faf7f2;
+  --paper-2: #f2ece2;
+  --paper-3: #ffffff;
+
+  --ink: #241f1b;
+  --ink-2: #4b433c;
+  --ink-3: #7b7168;
+  --line: #e4d9ca;
+  --line-strong: #d3c4b0;
+
+  --shadow-sm: 0 1px 2px rgba(60, 46, 36, 0.06), 0 10px 26px -16px rgba(60, 46, 36, 0.28);
+  --shadow-md: 0 20px 44px -26px rgba(60, 46, 36, 0.38);
+  --shadow-lg: 0 34px 80px -40px rgba(60, 46, 36, 0.45);
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  --gutter: clamp(20px, 3.2vw, 56px);
+  --maxw: 1680px;
+  --header-h: 72px;
+
+  --font-sans: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Songti SC', 'SimSun', 'Noto Serif SC', Georgia, serif;
+
+  /* Element Plus 主色对齐品牌色 */
+  --el-color-primary: #6b4f3a;
+  --el-color-primary-light-3: #8a6c52;
+  --el-color-primary-light-5: #a8917b;
+  --el-color-primary-light-7: #c9b9a8;
+  --el-color-primary-light-8: #ddd2c6;
+  --el-color-primary-light-9: #f0e9e0;
+  --el-color-primary-dark-2: #553e2d;
+  --el-text-color-primary: #241f1b;
+  --el-text-color-regular: #4b433c;
+  --el-border-color: #e4d9ca;
+  --el-border-color-light: #ece3d6;
+  --el-font-family: var(--font-sans);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+html, body, #app { min-height: 100%; margin: 0; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { display: block; max-width: 100%; }
+
+button { font-family: inherit; }
+
+::selection { background: var(--gold-soft); color: var(--brand-deep); }
+
+/* 细纹纸底：一层极淡的斜纹，避免大面积纯色发空 */
+.paper-grain {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(107, 79, 58, 0.028) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+/* ---------- 布局骨架 ---------- */
+
+.shell {
+  width: min(100% - var(--gutter) * 2, var(--maxw));
+  margin-inline: auto;
+}
+
+.page-head {
+  padding: clamp(28px, 3.4vw, 52px) 0 clamp(18px, 2vw, 28px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.7;
+}
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.22;
+  color: var(--brand-deep);
+}
+
+.page-title {
+  margin: 12px 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 2.5vw, 42px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--brand-deep);
+}
+
+.page-desc {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink-3);
+}
+
+.section {
+  padding: clamp(36px, 4vw, 64px) 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(20px, 2.2vw, 32px);
+}
+
+.section-head h2 {
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 1.9vw, 30px);
+  font-weight: 600;
+  color: var(--brand-deep);
+}
+
+.section-head p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--brand);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, gap 0.2s ease;
+  white-space: nowrap;
+}
+
+.more-link:hover {
+  border-color: var(--brand);
+  gap: 10px;
+}
+
+/* ---------- 通用卡片 ---------- */
+
+.card {
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.chip:hover { border-color: var(--brand); color: var(--brand); }
+
+.chip.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fdfaf5;
+}
+
+.meta-dot::before {
+  content: '·';
+  margin: 0 8px;
+  color: var(--line-strong);
+}
+
+/* ---------- 动效 ---------- */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rise { animation: rise 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+}
+
+/* ---------- Element Plus 微调 ---------- */
+
+.el-button--primary {
+  --el-button-bg-color: var(--brand);
+  --el-button-border-color: var(--brand);
+  --el-button-hover-bg-color: #7d5e45;
+  --el-button-hover-border-color: #7d5e45;
+}
+
+.el-input__wrapper,
+.el-textarea__inner {
+  box-shadow: 0 0 0 1px var(--line) inset;
+}
+
+.el-pagination.is-background .el-pager li.is-active {
+  background-color: var(--brand);
+}

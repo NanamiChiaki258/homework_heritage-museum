@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">server/src/services/auth.service.js</span><span class="r">第 14–37 行</span></div><div class="code"><div class="row"><div class="no">14</div><div class="tx"><span class="c">/** 对外输出的用户视图，剔除敏感字段 */</span></div></div>
+<div class="row"><div class="no">15</div><div class="tx"><span class="k">function</span> toPublicUser(row) {</div></div>
+<div class="row"><div class="no">16</div><div class="tx">  <span class="k">return</span> {</div></div>
+<div class="row"><div class="no">17</div><div class="tx">    id: row.id,</div></div>
+<div class="row"><div class="no">18</div><div class="tx">    username: row.username,</div></div>
+<div class="row"><div class="no">19</div><div class="tx">    nickname: row.nickname,</div></div>
+<div class="row"><div class="no">20</div><div class="tx">    role: row.role,</div></div>
+<div class="row"><div class="no">21</div><div class="tx">    createdAt: row.created_at</div></div>
+<div class="row"><div class="no">22</div><div class="tx">  };</div></div>
+<div class="row"><div class="no">23</div><div class="tx">}</div></div>
+<div class="row"><div class="no">24</div><div class="tx"> </div></div>
+<div class="row"><div class="no">25</div><div class="tx"><span class="k">function</span> login({ username, password }) {</div></div>
+<div class="row"><div class="no">26</div><div class="tx">  <span class="k">const</span> name = requireStr(username, <span class="s">&#x27;用户名&#x27;</span>, <span class="n">50</span>);</div></div>
+<div class="row"><div class="no">27</div><div class="tx">  <span class="k">const</span> pwd = requireStr(password, <span class="s">&#x27;密码&#x27;</span>, <span class="n">64</span>);</div></div>
+<div class="row"><div class="no">28</div><div class="tx"> </div></div>
+<div class="row"><div class="no">29</div><div class="tx">  <span class="k">const</span> row = db.prepare(<span class="s">&#x27;SELECT * FROM users WHERE username = ?&#x27;</span>).<span class="k">get</span>(name);</div></div>
+<div class="row"><div class="no">30</div><div class="tx">  <span class="c">// 统一提示：不区分「用户不存在」与「密码错误」</span></div></div>
+<div class="row"><div class="no">31</div><div class="tx">  <span class="k">if</span> (!row || !bcrypt.compareSync(pwd, row.password_hash)) {</div></div>
+<div class="row"><div class="no">32</div><div class="tx">    <span class="k">throw</span> <span class="k">new</span> BizError(CODES.BAD_CREDENTIALS, <span class="s">&#x27;用户名或密码错误&#x27;</span>);</div></div>
+<div class="row"><div class="no">33</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">34</div><div class="tx">  <span class="k">if</span> (row.status !== <span class="n">1</span>) <span class="k">throw</span> <span class="k">new</span> BizError(CODES.FORBIDDEN, <span class="s">&#x27;账号已被禁用，请联系管理员&#x27;</span>);</div></div>
+<div class="row"><div class="no">35</div><div class="tx"> </div></div>
+<div class="row"><div class="no">36</div><div class="tx">  <span class="k">return</span> { token: sign(row), user: toPublicUser(row) };</div></div>
+<div class="row"><div class="no">37</div><div class="tx">}</div></div></div></body></html>

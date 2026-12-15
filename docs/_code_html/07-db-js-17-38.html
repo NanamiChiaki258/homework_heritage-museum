@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">server/src/db.js</span><span class="r">第 17–38 行</span></div><div class="code"><div class="row"><div class="no">17</div><div class="tx"><span class="c">// WAL 模式提升并发读性能；外键必须显式开启（SQLite 默认关闭）</span></div></div>
+<div class="row"><div class="no">18</div><div class="tx">db.pragma(<span class="s">&#x27;journal_mode = WAL&#x27;</span>);</div></div>
+<div class="row"><div class="no">19</div><div class="tx">db.pragma(<span class="s">&#x27;foreign_keys = ON&#x27;</span>);</div></div>
+<div class="row"><div class="no">20</div><div class="tx"> </div></div>
+<div class="row"><div class="no">21</div><div class="tx">/**</div></div>
+<div class="row"><div class="no">22</div><div class="tx"> * 建表（幂等）</div></div>
+<div class="row"><div class="no">23</div><div class="tx"> * 说明：schema.sqlite.sql 使用 CREATE TABLE IF NOT EXISTS，已存在的库不会重建；</div></div>
+<div class="row"><div class="no">24</div><div class="tx"> *       因此新增字段通过 ensureColumn 做一次轻量迁移，避免每次改表都删库重来。</div></div>
+<div class="row"><div class="no">25</div><div class="tx"> */</div></div>
+<div class="row"><div class="no">26</div><div class="tx"><span class="k">function</span> initSchema() {</div></div>
+<div class="row"><div class="no">27</div><div class="tx">  <span class="k">const</span> schemaPath = path.join(__dirname, <span class="s">&#x27;..&#x27;</span>, <span class="s">&#x27;sql&#x27;</span>, <span class="s">&#x27;schema.sqlite.sql&#x27;</span>);</div></div>
+<div class="row"><div class="no">28</div><div class="tx">  db.exec(fs.readFileSync(schemaPath, <span class="s">&#x27;utf8&#x27;</span>));</div></div>
+<div class="row"><div class="no">29</div><div class="tx">  ensureColumn(<span class="s">&#x27;items&#x27;</span>, <span class="s">&#x27;video_url&#x27;</span>, <span class="s">&quot;TEXT NOT NULL DEFAULT &#x27;&#x27;&quot;</span>);</div></div>
+<div class="row"><div class="no">30</div><div class="tx">}</div></div>
+<div class="row"><div class="no">31</div><div class="tx"> </div></div>
+<div class="row"><div class="no">32</div><div class="tx"><span class="c">/** 幂等加列：列已存在则跳过 */</span></div></div>
+<div class="row"><div class="no">33</div><div class="tx"><span class="k">function</span> ensureColumn(table, column, definition) {</div></div>
+<div class="row"><div class="no">34</div><div class="tx">  <span class="k">const</span> cols = db.prepare(<span class="s">`PRAGMA table_info(${table})`</span>).all();</div></div>
+<div class="row"><div class="no">35</div><div class="tx">  <span class="k">if</span> (cols.some((c) =&gt; c.name === column)) <span class="k">return</span>;</div></div>
+<div class="row"><div class="no">36</div><div class="tx">  db.exec(<span class="s">`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`</span>);</div></div>
+<div class="row"><div class="no">37</div><div class="tx">  console.log(<span class="s">`[db] 迁移：${table}.${column} 已添加`</span>);</div></div>
+<div class="row"><div class="no">38</div><div class="tx">}</div></div></div></body></html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fdfcf8; }
+.hd { display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 20px; background: #f1eae0; border-bottom: 1px solid #e2d7c8;
+      font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif; font-size: 13px; color: #6b4f3a; }
+.hd .p { font-weight: 600; letter-spacing: .3px; }
+.hd .r { color: #9b8b7b; font-size: 12px; }
+.code { padding: 12px 0 14px 6px; font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; }
+.row { display: flex; line-height: 23px; }
+.no { flex: none; width: 54px; padding-right: 14px; text-align: right;
+      color: #c2b8ab; font-size: 12px; }
+.tx { white-space: pre; font-size: 14px; color: #2f2b28; }
+.k { color: #8a3fa8; }
+.s { color: #2f7d4f; }
+.c { color: #909c88; font-style: italic; }
+.n { color: #b45f06; }
+</style></head><body><div class="hd"><span class="p">mobile/pages/index/index.vue</span><span class="r">第 65–141 行</span></div><div class="code"><div class="row"><div class="no">65</div><div class="tx">&lt;script setup&gt;</div></div>
+<div class="row"><div class="no">66</div><div class="tx"><span class="k">import</span> { ref } <span class="k">from</span> <span class="s">&#x27;vue&#x27;</span>;</div></div>
+<div class="row"><div class="no">67</div><div class="tx"><span class="k">import</span> { onLoad, onPullDownRefresh, onReachBottom } <span class="k">from</span> <span class="s">&#x27;@dcloudio/uni-app&#x27;</span>;</div></div>
+<div class="row"><div class="no">68</div><div class="tx"><span class="k">import</span> { api } <span class="k">from</span> <span class="s">&#x27;../../common/request&#x27;</span>;</div></div>
+<div class="row"><div class="no">69</div><div class="tx"><span class="k">import</span> { imageUrl } <span class="k">from</span> <span class="s">&#x27;../../common/config&#x27;</span>;</div></div>
+<div class="row"><div class="no">70</div><div class="tx"> </div></div>
+<div class="row"><div class="no">71</div><div class="tx"><span class="k">const</span> list = ref([]);</div></div>
+<div class="row"><div class="no">72</div><div class="tx"><span class="k">const</span> categories = ref([]);</div></div>
+<div class="row"><div class="no">73</div><div class="tx"><span class="k">const</span> total = ref(<span class="n">0</span>);</div></div>
+<div class="row"><div class="no">74</div><div class="tx"><span class="k">const</span> page = ref(<span class="n">1</span>);</div></div>
+<div class="row"><div class="no">75</div><div class="tx"><span class="k">const</span> pageSize = <span class="n">8</span>;</div></div>
+<div class="row"><div class="no">76</div><div class="tx"><span class="k">const</span> hasMore = ref(<span class="k">true</span>);</div></div>
+<div class="row"><div class="no">77</div><div class="tx"><span class="k">const</span> loading = ref(<span class="k">false</span>);</div></div>
+<div class="row"><div class="no">78</div><div class="tx"><span class="k">const</span> keyword = ref(<span class="s">&#x27;&#x27;</span>);</div></div>
+<div class="row"><div class="no">79</div><div class="tx"><span class="k">const</span> categoryId = ref(<span class="k">null</span>);</div></div>
+<div class="row"><div class="no">80</div><div class="tx"> </div></div>
+<div class="row"><div class="no">81</div><div class="tx"><span class="k">const</span> img = imageUrl;</div></div>
+<div class="row"><div class="no">82</div><div class="tx"> </div></div>
+<div class="row"><div class="no">83</div><div class="tx"><span class="k">async</span> <span class="k">function</span> fetchList(reset = <span class="k">false</span>) {</div></div>
+<div class="row"><div class="no">84</div><div class="tx">  <span class="k">if</span> (loading.value) <span class="k">return</span>;</div></div>
+<div class="row"><div class="no">85</div><div class="tx">  loading.value = <span class="k">true</span>;</div></div>
+<div class="row"><div class="no">86</div><div class="tx">  <span class="k">if</span> (reset) {</div></div>
+<div class="row"><div class="no">87</div><div class="tx">    page.value = <span class="n">1</span>;</div></div>
+<div class="row"><div class="no">88</div><div class="tx">    hasMore.value = <span class="k">true</span>;</div></div>
+<div class="row"><div class="no">89</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">90</div><div class="tx">  <span class="k">try</span> {</div></div>
+<div class="row"><div class="no">91</div><div class="tx">    <span class="k">const</span> data = <span class="k">await</span> api.list({</div></div>
+<div class="row"><div class="no">92</div><div class="tx">      page: page.value,</div></div>
+<div class="row"><div class="no">93</div><div class="tx">      pageSize,</div></div>
+<div class="row"><div class="no">94</div><div class="tx">      status: <span class="n">1</span>,</div></div>
+<div class="row"><div class="no">95</div><div class="tx">      keyword: keyword.value || <span class="k">undefined</span>,</div></div>
+<div class="row"><div class="no">96</div><div class="tx">      categoryId: categoryId.value || <span class="k">undefined</span></div></div>
+<div class="row"><div class="no">97</div><div class="tx">    });</div></div>
+<div class="row"><div class="no">98</div><div class="tx">    list.value = reset ? data.list : list.value.concat(data.list);</div></div>
+<div class="row"><div class="no">99</div><div class="tx">    total.value = data.total;</div></div>
+<div class="row"><div class="no">100</div><div class="tx">    hasMore.value = list.value.length &lt; data.total;</div></div>
+<div class="row"><div class="no">101</div><div class="tx">  } <span class="k">catch</span> (_e) {</div></div>
+<div class="row"><div class="no">102</div><div class="tx">    <span class="c">/* 首页静默失败，避免刚进页面就弹错 */</span></div></div>
+<div class="row"><div class="no">103</div><div class="tx">  } <span class="k">finally</span> {</div></div>
+<div class="row"><div class="no">104</div><div class="tx">    loading.value = <span class="k">false</span>;</div></div>
+<div class="row"><div class="no">105</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">106</div><div class="tx">}</div></div>
+<div class="row"><div class="no">107</div><div class="tx"> </div></div>
+<div class="row"><div class="no">108</div><div class="tx"><span class="k">function</span> reload() {</div></div>
+<div class="row"><div class="no">109</div><div class="tx">  fetchList(<span class="k">true</span>);</div></div>
+<div class="row"><div class="no">110</div><div class="tx">}</div></div>
+<div class="row"><div class="no">111</div><div class="tx"> </div></div>
+<div class="row"><div class="no">112</div><div class="tx"><span class="k">function</span> pickCategory(id) {</div></div>
+<div class="row"><div class="no">113</div><div class="tx">  <span class="k">if</span> (categoryId.value === id) <span class="k">return</span>;</div></div>
+<div class="row"><div class="no">114</div><div class="tx">  categoryId.value = id;</div></div>
+<div class="row"><div class="no">115</div><div class="tx">  reload();</div></div>
+<div class="row"><div class="no">116</div><div class="tx">}</div></div>
+<div class="row"><div class="no">117</div><div class="tx"> </div></div>
+<div class="row"><div class="no">118</div><div class="tx"><span class="k">function</span> goDetail(id) {</div></div>
+<div class="row"><div class="no">119</div><div class="tx">  uni.navigateTo({ url: <span class="s">`/pages/detail/detail?id=${id}`</span> });</div></div>
+<div class="row"><div class="no">120</div><div class="tx">}</div></div>
+<div class="row"><div class="no">121</div><div class="tx"> </div></div>
+<div class="row"><div class="no">122</div><div class="tx">onLoad(<span class="k">async</span> () =&gt; {</div></div>
+<div class="row"><div class="no">123</div><div class="tx">  fetchList(<span class="k">true</span>);</div></div>
+<div class="row"><div class="no">124</div><div class="tx">  <span class="k">try</span> {</div></div>
+<div class="row"><div class="no">125</div><div class="tx">    categories.value = <span class="k">await</span> api.categories();</div></div>
+<div class="row"><div class="no">126</div><div class="tx">  } <span class="k">catch</span> (_e) {</div></div>
+<div class="row"><div class="no">127</div><div class="tx">    <span class="c">/* 分类失败不影响主列表 */</span></div></div>
+<div class="row"><div class="no">128</div><div class="tx">  }</div></div>
+<div class="row"><div class="no">129</div><div class="tx">});</div></div>
+<div class="row"><div class="no">130</div><div class="tx"> </div></div>
+<div class="row"><div class="no">131</div><div class="tx">onPullDownRefresh(<span class="k">async</span> () =&gt; {</div></div>
+<div class="row"><div class="no">132</div><div class="tx">  <span class="k">await</span> fetchList(<span class="k">true</span>);</div></div>
+<div class="row"><div class="no">133</div><div class="tx">  uni.stopPullDownRefresh();</div></div>
+<div class="row"><div class="no">134</div><div class="tx">});</div></div>
+<div class="row"><div class="no">135</div><div class="tx"> </div></div>
+<div class="row"><div class="no">136</div><div class="tx">onReachBottom(() =&gt; {</div></div>
+<div class="row"><div class="no">137</div><div class="tx">  <span class="k">if</span> (!hasMore.value || loading.value) <span class="k">return</span>;</div></div>
+<div class="row"><div class="no">138</div><div class="tx">  page.value += <span class="n">1</span>;</div></div>
+<div class="row"><div class="no">139</div><div class="tx">  fetchList(<span class="k">false</span>);</div></div>
+<div class="row"><div class="no">140</div><div class="tx">});</div></div>
+<div class="row"><div class="no">141</div><div class="tx">&lt;/script&gt;</div></div></div></body></html>
