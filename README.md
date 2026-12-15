@@ -3,6 +3,9 @@
 网页前端技术综合大作业 · AIGC 驱动的跨平台交互应用
 学号 2420505247 · 万轩岩
 
+- Git 仓库地址：https://github.com/NanamiChiaki258/homework_heritage-museum
+- 主要分支：`main`（完整提交记录随仓库公开，可直接 `git clone` 后按第三节启动）
+
 ---
 
 ## 一、项目简介
