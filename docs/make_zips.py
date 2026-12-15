@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """按课程要求打包两个压缩包：
-学号-姓名-综合大作业-doc.zip  （7 份文档 + 素材台账 + PC 门户截图）
+学号-姓名-综合大作业-doc.zip  （文档 + 素材台账 + PC 门户截图 + 2 分钟演示录屏）
 学号-姓名-综合大作业-src.zip  （完整源码：后端 / 管理端 / 门户 / 移动端 / 小程序 / 共用层，剔除依赖与产物）
 """
 import os
@@ -46,6 +46,10 @@ with zipfile.ZipFile(doc_zip, 'w', zipfile.ZIP_DEFLATED) as zf:
         for fn in sorted(os.listdir(shots)):
             if fn.lower().endswith(('.jpg', '.png')):
                 zf.write(os.path.join(shots, fn), os.path.join('PC门户截图', fn))
+    # 答辩 2 分钟演示录屏（课程交付项 4）：随文档包提交，不放源码包
+    for fn in sorted(os.listdir(docs)):
+        if fn.lower().endswith('.mp4'):
+            zf.write(os.path.join(docs, fn), fn)
 
 src_zip = os.path.join(DESK, PREFIX + '-src.zip')
 with zipfile.ZipFile(src_zip, 'w', zipfile.ZIP_DEFLATED) as zf:
